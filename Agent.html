@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Agent Workspace | Admin Panel</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>TEAM RJ26 X BDG GAME | Agent Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- STRICT AUTH GUARD: Live GitHub URL Redirect -->
+
     <script>
         if (!localStorage.getItem('activeSessionPin')) {
             window.location.replace('https://adarshrajput1078.github.io/Devagent/index.html');
@@ -16,269 +15,152 @@
 
     <style>
         :root {
-            --sidebar-bg: #2b323c;
-            --sidebar-hover: #1e2329;
-            --header-bg: #5b9bd5;
-            --bg-main: #f4f5f7;
-            --text-dark: #333333;
-            --text-muted: #888888;
-            --accent-yellow: #ffb822;
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --card-bg: #ffffff;
-            --border-light: #e5e7eb;
+            --bg: #f4f7f4; --surface: #ffffff; --forest: #143d29; --forest-dark: #0e2a1c;
+            --text: #111814; --muted: #6b7871; --border: #e5ebe7;
+            --green: #15803d; --green-bg: #eaf6ee; --red: #dc2626; --red-bg: #fef2f2;
+            --amber: #b45309; --amber-bg: #fffbeb;
         }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg-main); color: var(--text-dark); overflow-x: hidden; display: flex; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding-bottom: 85px; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
         .hidden { display: none !important; }
         input, select, button { outline: none; font-family: inherit; }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
-
-        /* Toast */
-        #toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 99999; transition: 0.5s; display: flex; align-items: center; gap: 10px; }
+        #toast { position: fixed; top: -80px; left: 50%; transform: translateX(-50%); background: var(--forest-dark); color: #fff; padding: 12px 22px; border-radius: 50px; font-size: 13px; font-weight: 600; z-index: 9999; transition: 0.35s; }
         #toast.show { top: 20px; }
 
-        /* VIP LOADER */
-        #vipLoader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: white; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-        .loader-ring { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top-color: var(--header-bg); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
-        .loader-text { font-size: 14px; font-weight: 700; color: var(--header-bg); letter-spacing: 1px; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        #vipLoader { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+        .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--forest); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* SIDEBAR (Dark Theme) */
-        .sidebar { width: 260px; background: var(--sidebar-bg); height: 100vh; position: fixed; left: -260px; top: 0; z-index: 1000; transition: left 0.3s ease; display: flex; flex-direction: column; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
-        .sidebar.active { left: 0; }
-        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.5); z-index: 999; display: none; opacity: 0; transition: 0.3s; }
-        .sidebar-overlay.active { display: block; opacity: 1; }
-        
-        .sidebar-brand { height: 60px; background: #232931; display: flex; align-items: center; padding: 0 20px; color: white; font-size: 20px; font-weight: 700; gap: 12px; }
-        .sidebar-brand i { color: var(--accent-yellow); }
-        
-        .user-info { padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .user-icon { width: 60px; height: 60px; background: var(--header-bg); border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; color: white; font-size: 24px; margin-bottom: 10px; }
-        .user-info h4 { color: white; font-size: 15px; margin-bottom:5px; }
-        .badge-vip { background: var(--accent-yellow); color: #000; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; letter-spacing: 1px; }
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .top-left { display: flex; align-items: center; gap: 12px; }
+        .brand-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--forest); color: #d1fae5; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+        .greet-title { font-size: 14px; font-weight: 700; }
+        .greet-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+        .icon-circle { width: 36px; height: 36px; border-radius: 50%; background: #eef2ef; color: var(--red); border: none; display: grid; place-items: center; cursor: pointer; }
 
-        .sidebar-nav { list-style: none; padding: 10px 0; overflow-y: auto; flex: 1; }
-        .sidebar-nav li { padding: 15px 20px; color: #a9b3c4; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 15px; cursor: pointer; border-left: 4px solid transparent; transition: 0.2s; }
-        .sidebar-nav li:hover { background: var(--sidebar-hover); color: white; }
-        .sidebar-nav li.active { background: var(--sidebar-hover); color: white; border-left-color: var(--accent-yellow); }
-        .sidebar-nav li i { width: 20px; text-align: center; font-size: 16px; }
+        .ticker { background: var(--forest-dark); color: #d1fae5; padding: 8px 16px; font-size: 11px; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 8px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
 
-        /* MAIN WRAPPER */
-        .main-wrapper { flex: 1; min-height: 100vh; display: flex; flex-direction: column; width: 100%; transition: 0.3s; }
-        
-        /* HEADER (Light Blue) */
-        .header { background: var(--header-bg); height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .menu-toggle { background: transparent; border: none; color: white; font-size: 24px; cursor: pointer; }
-        .header-right { display: flex; align-items: center; gap: 20px; }
-        .logout-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-        .logout-btn:hover { background: var(--accent-red); }
+        .overview-head { margin-bottom: 16px; }
+        .overview-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .overview-date { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+        .live-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; margin-top: 10px; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
 
-        /* CONTENT AREA */
-        .content { padding: 20px; flex: 1; overflow-y: auto; }
-        .page-title { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(17,24,20,0.025); }
+        .stat-top { display: flex; justify-content: space-between; align-items: center; }
+        .stat-label { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+        .stat-icon { width: 32px; height: 32px; border-radius: 10px; background: #eef2ef; color: var(--forest); display: grid; place-items: center; font-size: 13px; }
+        .stat-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
+        .stat-val { font-size: 26px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
-        /* CARDS */
-        .card { background: var(--card-bg); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-light); }
-        .card-header { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 10px; }
-        
-        /* STATS GRID */
-        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .stat-box { display: flex; align-items: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-light); gap: 15px; }
-        .stat-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 22px; flex-shrink: 0; }
-        .bg-green { background: var(--accent-green); } .bg-yellow { background: var(--accent-yellow); } .bg-blue { background: var(--accent-blue); } .bg-red { background: var(--accent-red); }
-        .stat-info { display: flex; flex-direction: column; }
-        .stat-val { font-size: 22px; font-weight: 700; color: var(--text-dark); }
-        .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .m-box { background: #f8faf8; border: 1px solid var(--border); padding: 12px; border-radius: 12px; }
+        .m-box span { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 4px; }
+        .m-box strong { font-size: 15px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
-        /* SMALL STAT BOX FOR 19 COLUMNS */
-        .stat-box-sm { background: #f9fafb; border: 1px solid var(--border-light); padding: 15px; border-radius: 6px; display: flex; flex-direction: column; gap: 5px; transition: 0.2s; }
-        .stat-box-sm:hover { border-color: var(--header-bg); background: rgba(91, 155, 213, 0.05); }
-        .stat-box-sm span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
-        .stat-box-sm strong { font-size: 16px; color: var(--text-dark); font-weight: 700; font-family: monospace; }
+        .sec-title { font-size: 12px; font-weight: 700; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; margin-bottom: 12px; display: flex; justify-content: space-between; }
 
-        /* FORMS */
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; }
-        .form-control { width: 100%; padding: 12px 15px; background: white; border: 1px solid #d1d5db; border-radius: 6px; color: var(--text-dark); font-size: 14px; transition: 0.2s; }
-        .form-control:focus { border-color: var(--header-bg); box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.1); }
-        
-        .btn { padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-        .btn-primary { background: var(--header-bg); color: white; } .btn-primary:hover { background: #4a8ac2; }
+        .rely-banner { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber); padding: 12px 14px; border-radius: 14px; font-size: 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 12px; }
 
-        /* BADGES */
-        .badge { padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-        .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
-        .badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border: 1px solid var(--accent-red); }
-        .badge-warning { background: rgba(255, 184, 34, 0.1); color: var(--accent-yellow); border: 1px solid var(--accent-yellow); }
-        .badge-info { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+        .cond-list { display: flex; flex-direction: column; gap: 8px; }
+        .cond-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+        .cond-item.pass { background: var(--green-bg); color: var(--forest-dark); }
+        .cond-item.fail { background: var(--red-bg); color: #991b1b; }
+        .audit-box { margin-top: 12px; padding: 14px; border-radius: 14px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+        .audit-ok { background: var(--green-bg); border: 1px solid #bbf7d0; color: var(--forest-dark); }
+        .audit-warn { background: var(--red-bg); border: 1.5px solid #fca5a5; color: #991b1b; }
+        .audit-info { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber); }
 
-        /* NOTICE CARDS */
-        .notice-card { background: #f9fafb; border-left: 4px solid var(--header-bg); border-radius: 6px; padding: 15px; margin-bottom: 15px; border-top: 1px solid var(--border-light); border-right: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
-        .notice-date { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
-        .notice-title { font-size: 15px; color: var(--text-dark); font-weight: 700; margin-bottom: 5px; }
-        .notice-body { font-size: 13px; color: #555; line-height: 1.5; }
+        .input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: #f9fbf9; margin-bottom: 12px; }
+        .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: var(--forest); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-danger { background: var(--red); margin-top: 10px; }
 
-        /* TICKETS */
-        .ticket-item { background: white; border: 1px solid var(--border-light); border-radius: 8px; padding: 15px; margin-bottom: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-        .ticket-header { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px; }
-
-        @media(min-width: 1024px) {
-            .sidebar { left: 0; }
-            .sidebar-overlay { display: none !important; }
-            .main-wrapper { margin-left: 260px; width: calc(100% - 260px); }
-            .menu-toggle { display: none; }
-        }
-
-        .fade-in { animation: fadeIn 0.4s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 60; }
+        .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 12px; border-radius: 10px; }
+        .nav-btn i { font-size: 17px; }
+        .nav-btn.active { color: var(--forest); background: var(--green-bg); }
     </style>
 </head>
 <body>
 
-    <!-- LOADER -->
-    <div id="vipLoader">
-        <div class="loader-ring"></div>
-        <div class="loader-text">Authorizing Identity...</div>
-    </div>
+    <div id="vipLoader"><div class="spinner"></div><div class="mono" style="font-size:12px; color:var(--muted);">TEAM RJ26 X BDG GAME...</div></div>
+    <div id="toast"></div>
 
-    <div id="toast"><i id="toastIcon"></i> <span id="toastMsg"></span></div>
+    <div class="ticker"><i class="fas fa-bullhorn"></i> <span id="flashMessageDisplay">TEAM RJ26 X BDG GAME · Daily Salary Portal</span></div>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar-overlay" id="drawerOverlay"></div>
-    <div class="sidebar" id="sideDrawer">
-        <div class="sidebar-brand">
-            <i class="fas fa-layer-group"></i> <span>Agent Portal</span>
+    <header class="topbar">
+        <div class="top-left">
+            <div class="brand-badge">RJ</div>
+            <div>
+                <div class="greet-title">TEAM RJ26 X BDG GAME</div>
+                <div class="greet-sub">Agent ID: <span id="agentIdDisplay">---</span></div>
+            </div>
         </div>
-        <div class="user-info">
-            <div class="user-icon"><i class="fas fa-user-tie"></i></div>
-            <h4>Agent ID: <span id="agentIdDisplay">---</span></h4>
-            <div id="vipBadgeDisplay" class="badge-vip">BRONZE</div>
-        </div>
-        <ul class="sidebar-nav">
-            <li class="nav-item active" data-target="tab-performance"><i class="fas fa-chart-pie"></i> Performance</li>
-            <li class="nav-item" data-target="tab-notices"><i class="fas fa-bullhorn"></i> Notice Board</li>
-            <li class="nav-item" data-target="tab-rewards"><i class="fas fa-gift"></i> Reward Vault</li>
-            <li class="nav-item" data-target="tab-ticket"><i class="fas fa-headset"></i> Support Desk</li>
-        </ul>
-    </div>
+        <button class="icon-circle" id="logoutBtn" title="Logout"><i class="fas fa-power-off"></i></button>
+    </header>
 
-    <!-- MAIN CONTENT -->
-    <div class="main-wrapper" id="mainApp">
-        <!-- HEADER -->
-        <header class="header">
-            <button class="menu-toggle" id="menuBtn"><i class="fas fa-bars"></i></button>
-            <div style="font-size: 13px; font-weight: 600; display:flex; align-items:center; gap:8px;">
-                <i class="fas fa-bolt" style="color:var(--accent-yellow);"></i> <span id="flashMessageDisplay">VIP System Active.</span>
-            </div>
-            <div class="header-right">
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-power-off"></i> Logout</button>
-            </div>
-        </header>
+    <main class="container">
 
-        <!-- CONTENT -->
-        <div class="content">
-            
-            <!-- 1. PERFORMANCE TAB (19 COLUMNS) -->
-            <div id="tab-performance" class="app-tab fade-in">
-                <h2 class="page-title"><i class="fas fa-chart-pie"></i> My Performance</h2>
-                
-                <div id="targetBannerContainer" class="card hidden" style="background: rgba(16, 185, 129, 0.1); border-color: var(--accent-green);">
-                    <div style="display:flex; align-items:center; gap:20px;">
-                        <div class="stat-icon bg-green"><i class="fas fa-gem"></i></div>
-                        <div>
-                            <h4 style="color:var(--accent-green); font-size:14px; text-transform:uppercase; margin-bottom:5px;">Monthly Target Active</h4>
-                            <p style="color:var(--text-dark); font-size:16px; font-weight:700;">Hit <b>₹<span id="t_amt">0</span></b> to claim <b style="color:var(--header-bg);" id="t_rwd">Bonus</b></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-trophy" style="color: var(--accent-yellow);"></i> Top 3 VIP Network</div>
-                    <div id="miniLeaderboard" style="display:flex; flex-direction:column; gap:10px;">
-                        <div style="text-align:center; padding:10px; color:var(--text-muted); font-size:13px;">Syncing data...</div>
-                    </div>
-                </div>
-                
-                <div id="dataContainer">
-                    <div class="card" style="text-align: center; padding: 50px 20px;">
-                        <i class="fas fa-satellite-dish" style="font-size: 50px; color: #e5e7eb; margin-bottom: 20px;"></i>
-                        <h3 style="font-size: 18px; font-weight: 700; color: var(--text-dark);">Awaiting Server Sync</h3>
-                        <p style="font-size: 14px; color: var(--text-muted);">Head Admin is updating your 19-column database.</p>
-                    </div>
-                </div>
+        <section id="tab-perf" class="app-tab">
+            <div class="overview-head">
+                <h1>Overview</h1>
+                <div class="overview-date" id="todayDateDisplay">Daily snapshot</div>
+                <div class="live-pill"><span class="live-dot"></span> Live updates</div>
             </div>
 
-            <!-- 2. NOTICE BOARD -->
-            <div id="tab-notices" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-bullhorn"></i> Official Notice Board</h2>
-                <div class="card fade-in">
-                    <div class="card-header">Latest Announcements</div>
-                    <div id="noticesContainer">
-                        <div style="text-align: center; padding: 40px 20px;">
-                            <p style="font-size: 14px; color: var(--text-muted); font-weight: 600;">No new notices.</p>
-                        </div>
-                    </div>
-                </div>
+            <div id="targetBanner" class="stat-card hidden" style="background:var(--green-bg); border-color:#bbf7d0; padding:14px;">
+                <div class="mono" style="font-size:12px; font-weight:700; color:var(--forest-dark);">🎯 TARGET: Hit ₹<span id="t_amt">0</span> → Win <span id="t_rwd">Bonus</span></div>
             </div>
 
-            <!-- 3. REWARDS VAULT -->
-            <div id="tab-rewards" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-gift"></i> VIP Reward Vault</h2>
-                <div class="card fade-in">
-                    <div id="giftCodesContainer">
-                        <div style="text-align:center; padding: 30px; color:var(--text-muted); font-size:14px; font-weight:600;">Vault is empty.</div>
-                    </div>
+            <div id="dataContainer">
+                <div class="stat-card" style="text-align:center; padding:40px 20px;">
+                    <div class="mono" style="font-size:13px; color:var(--muted);">Awaiting today's data sync...</div>
                 </div>
             </div>
+        </section>
 
-            <!-- 4. SUPPORT DESK -->
-            <div id="tab-ticket" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-headset"></i> Priority Support</h2>
-                
-                <div class="card fade-in">
-                    <div class="card-header">Create Support Request</div>
-                    <form id="ticketForm">
-                        <div class="form-group">
-                            <label>Issue Category</label>
-                            <select id="t_type" class="form-control" required>
-                                <option value="Deposit Pending">Deposit Pending</option>
-                                <option value="Withdrawal Issue">Withdrawal Issue</option>
-                                <option value="Need Gift Code">Need Gift Code</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Player UID</label>
-                            <input type="tel" id="t_uid" class="form-control" placeholder="Enter Player UID" required autocomplete="off">
-                        </div>
-                        <div class="form-group">
-                            <label>UTR / Additional Details</label>
-                            <input type="text" id="t_detail" class="form-control" placeholder="Enter Details" required autocomplete="off">
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="margin-top: 10px;"><i class="fas fa-paper-plane"></i> Transmit Request</button>
-                    </form>
-                </div>
-                
-                <div class="card fade-in">
-                    <div class="card-header"><i class="fas fa-history"></i> Support Log</div>
-                    <div id="myTicketsContainer">
-                        <div style="text-align:center; padding: 20px; color:var(--text-muted); font-size:14px; font-weight:600;">No active logs.</div>
-                    </div>
-                </div>
+        <section id="tab-rewards" class="app-tab hidden">
+            <div class="stat-card">
+                <div class="sec-title"><span>Active Gift Codes</span></div>
+                <div id="giftCodesContainer" class="mono" style="text-align:center; color:var(--muted); font-size:12px;">No active codes.</div>
             </div>
+        </section>
 
-        </div>
-    </div>
+        <section id="tab-support" class="app-tab hidden">
+            <div class="stat-card">
+                <div class="sec-title"><span>Raise Support Ticket</span></div>
+                <form id="ticketForm">
+                    <select id="t_type" class="input" required>
+                        <option value="Salary Query">Salary Query (10% Shortfall)</option>
+                        <option value="Deposit Pending">Deposit Pending</option>
+                        <option value="Withdrawal Issue">Withdrawal Issue</option>
+                    </select>
+                    <input type="tel" id="t_uid" class="input" placeholder="Player / Agent UID" required>
+                    <input type="text" id="t_detail" class="input" placeholder="UTR / Issue Details" required>
+                    <button type="submit" class="btn">Submit Ticket</button>
+                </form>
+            </div>
+            <div class="stat-card">
+                <div class="sec-title"><span>My Tickets</span></div>
+                <div id="myTicketsContainer" class="mono" style="font-size:12px; color:var(--muted); text-align:center;">No tickets yet.</div>
+            </div>
+        </section>
 
-    <!-- Firebase SDK & Logic -->
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-perf"><i class="fas fa-th-large"></i><span>Overview</span></button>
+        <button class="nav-btn" data-target="tab-rewards"><i class="fas fa-gift"></i><span>Rewards</span></button>
+        <button class="nav-btn" data-target="tab-support"><i class="fas fa-headset"></i><span>Support</span></button>
+    </nav>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, get, push, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, get, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyChJ-rSaMollI_z_2hw93lK5AaA5U7Ig9A",
@@ -288,300 +170,209 @@
         };
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-
-        // Security Authentication Process
-        const sessionPin = localStorage.getItem('activeSessionPin');
-        const loader = document.getElementById('vipLoader');
-        const mainApp = document.getElementById('mainApp');
         const BASE_URL = "https://adarshrajput1078.github.io/Devagent/";
+        const sessionPin = localStorage.getItem('activeSessionPin');
 
-        window.showToast = function(msg, type="success") {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.background = type === 'error' ? '#ef4444' : '#333';
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
+        document.getElementById('todayDateDisplay').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · Daily snapshot';
 
-        // Verify Firebase Session instantly
-        if(sessionPin) {
-            get(ref(db, 'users/' + sessionPin)).then((snapshot) => {
-                if(snapshot.exists() && snapshot.val().role === 'agent' && snapshot.val().status !== 'banned') {
-                    document.getElementById('agentIdDisplay').innerText = sessionPin;
-                    setTimeout(() => { 
-                        loader.style.opacity = '0';
-                        setTimeout(() => { loader.style.display = 'none'; }, 500);
-                    }, 500);
-                    initAgentData(); 
-                } else {
-                    localStorage.removeItem('activeSessionPin');
-                    window.location.replace(BASE_URL + 'index.html');
-                }
-            }).catch(() => {
-                window.location.replace(BASE_URL + 'index.html');
-            });
-        } else {
-            window.location.replace(BASE_URL + 'index.html');
-        }
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('activeSessionPin');
-            window.location.replace(BASE_URL + 'index.html');
-        });
-
-        // Sidebar logic
-        const toggleMenu = () => {
-            document.getElementById('sideDrawer').classList.toggle('active');
-            document.getElementById('drawerOverlay').classList.toggle('active');
+        window.showToast = (msg, err = false) => {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.background = err ? '#dc2626' : '#0e2a1c';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
         };
-        document.getElementById('menuBtn').addEventListener('click', toggleMenu);
-        document.getElementById('drawerOverlay').addEventListener('click', toggleMenu);
 
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', (e) => {
-                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-                e.currentTarget.classList.add('active');
-                document.querySelectorAll('.app-tab').forEach(t => { t.classList.add('hidden'); t.classList.remove('fade-in'); });
-                const target = document.getElementById(e.currentTarget.dataset.target);
-                target.classList.remove('hidden');
-                void target.offsetWidth; target.classList.add('fade-in');
-                if(window.innerWidth < 1024) toggleMenu();
+        window.openSupportForSalary = (shortPct, actualPct) => {
+            document.querySelector('[data-target="tab-support"]').click();
+            document.getElementById('t_type').value = 'Salary Query';
+            document.getElementById('t_uid').value = sessionPin;
+            document.getElementById('t_detail').value = `All 8 High Salary conditions met, but received ${actualPct}% salary (${shortPct}% short of 10%). Please check.`;
+        };
+
+        const doLogout = () => { localStorage.removeItem('activeSessionPin'); window.location.replace(BASE_URL + 'index.html'); };
+        document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+        if (sessionPin) {
+            get(ref(db, 'users/' + sessionPin)).then(snap => {
+                if (snap.exists() && snap.val().role === 'agent' && snap.val().status !== 'banned') {
+                    document.getElementById('agentIdDisplay').innerText = sessionPin;
+                    document.getElementById('vipLoader').style.display = 'none';
+                    initAgentData();
+                } else doLogout();
+            }).catch(doLogout);
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.app-tab').forEach(t => t.classList.add('hidden'));
+                document.getElementById(btn.dataset.target).classList.remove('hidden');
             });
         });
 
-        // App Data Sync
         function initAgentData() {
-            // Flash Marquee
-            onValue(ref(db, 'system_config/marquee'), (snapshot) => {
-                if(snapshot.exists()) document.getElementById('flashMessageDisplay').innerText = snapshot.val();
+            onValue(ref(db, 'system_config/marquee'), s => { if (s.exists()) document.getElementById('flashMessageDisplay').innerText = s.val(); });
+            onValue(ref(db, 'system_targets'), s => {
+                if (s.exists()) {
+                    document.getElementById('t_amt').innerText = s.val().amount;
+                    document.getElementById('t_rwd').innerText = s.val().reward;
+                    document.getElementById('targetBanner').classList.remove('hidden');
+                }
             });
 
-            // Target
-            onValue(ref(db, 'system_targets'), (snapshot) => {
-                const banner = document.getElementById('targetBannerContainer');
-                if(snapshot.exists()) {
-                    const d = snapshot.val();
-                    document.getElementById('t_amt').innerText = `${d.amount}`;
-                    document.getElementById('t_rwd').innerText = `${d.reward}`;
-                    banner.classList.remove('hidden');
-                } else banner.classList.add('hidden');
-            });
+            onValue(ref(db, 'agent_data/' + sessionPin), snap => {
+                if (!snap.exists()) return;
+                const d = snap.val();
 
-            // Notice Board
-            onValue(ref(db, 'system_notices'), (snapshot) => {
-                const container = document.getElementById('noticesContainer');
-                let html = '';
-                if(snapshot.exists()) {
-                    let notices = [];
-                    snapshot.forEach(child => { notices.push({ id: child.key, ...child.val() }); });
-                    notices.reverse(); 
-                    
-                    notices.forEach(n => {
-                        const dateStr = new Date(n.timestamp).toLocaleString([], {year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'});
-                        html += `
-                            <div class="notice-card">
-                                <div class="notice-date"><i class="far fa-clock"></i> ${dateStr}</div>
-                                <div class="notice-title">${n.title || 'Official Update'}</div>
-                                <div class="notice-body">${n.message}</div>
-                            </div>
-                        `;
-                    });
-                    container.innerHTML = html;
+                const oProf = Number(d.o_prof || 0), dProf = Number(d.d_prof || 0), reg = Number(d.y_reg || 0);
+                const d1 = Number(d.depo_1 || 0), d2 = Number(d.depo_2 || 0), d3 = Number(d.depo_3 || 0);
+                const act = Number(d.active_m || 0), lot = Number(d.lot_per || 0), tBal = Number(d.team_balance || 0);
+                const fSal = Number(d.final_salary || 0), dSal = Number(d.daily_salary || 0);
+
+                const ratio2 = d1 > 0 ? (d2 / d1) * 100 : 0;
+                const ratio3 = d1 > 0 ? (d3 / d1) * 100 : 0;
+
+                const checks = [
+                    { label: 'Overall Profits Positive', ok: oProf > 0, val: `₹${oProf.toLocaleString('en-IN')}` },
+                    { label: 'Daily Profits Positive', ok: dProf > 0, val: `₹${dProf.toLocaleString('en-IN')}` },
+                    { label: 'New Registrations', ok: reg > 0, val: `${reg}` },
+                    { label: 'Daily 1st Recharge', ok: d1 > 0, val: `${d1}` },
+                    { label: 'Must Active Everyday', ok: act > 0, val: `${act}` },
+                    { label: 'Lottery T.O (≥ 3.0%)', ok: lot >= 3.0, val: `${lot}%` },
+                    { label: 'Ratio (2nd ≥40%, 3rd ≥30%)', ok: (ratio2 >= 40 && ratio3 >= 30), val: `${ratio2.toFixed(0)}% / ${ratio3.toFixed(0)}%` },
+                    { label: 'Team Balance < Overall Profit', ok: tBal < oProf, val: `₹${tBal.toLocaleString('en-IN')}` }
+                ];
+                const passedCount = checks.filter(c => c.ok).length;
+                const allPassed = passedCount === checks.length;
+
+                let auditHtml = '';
+                if (allPassed) {
+                    const actualPct = dProf > 0 ? (fSal / dProf) * 100 : 0;
+                    if (actualPct >= 10) {
+                        auditHtml = `<div class="audit-box audit-ok">🎉 Congratulations! Saari 8 conditions poori hain aur salary proper <b>${actualPct.toFixed(1)}%</b> (≥ 10%) aayi hai. Keep up the great work! 🔥</div>`;
+                    } else {
+                        const shortPct = (10 - actualPct).toFixed(1);
+                        auditHtml = `<div class="audit-box audit-warn">
+                            ⚠️ <b>Salary Shortfall Alert!</b><br>
+                            Saari 8 conditions poori hone ke baad bhi salary sirf <b>${actualPct.toFixed(1)}%</b> aayi hai — jo 10% se <b>${shortPct}% kam</b> hai. Is baare mein Manager se baat karein.
+                            <button class="btn btn-danger" onclick="window.openSupportForSalary('${shortPct}', '${actualPct.toFixed(1)}')"><i class="fas fa-headset"></i> Manager Se Baat Karein</button>
+                        </div>`;
+                    }
                 } else {
-                    container.innerHTML = '<div style="text-align:center; padding: 30px;"><p style="color:var(--text-muted);">No new notices.</p></div>';
+                    auditHtml = `<div class="audit-box audit-info">ℹ️ High Salary (10%) ke liye <b>${passedCount}/8</b> conditions poori hui hain.</div>`;
                 }
-            });
 
-            // Leaderboard
-            onValue(ref(db, 'agent_data'), (snapshot) => {
-                const lb = document.getElementById('miniLeaderboard');
-                let agentsArray = [];
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const d = child.val();
-                        agentsArray.push({ id: child.key, score: parseFloat(d.o_depo || 0) + parseFloat(d.o_prof || 0), pinned: d.pinned });
-                    });
-                    agentsArray.sort((a, b) => b.score - a.score);
-                    const top3 = [...agentsArray.filter(a => a.pinned), ...agentsArray.filter(a => !a.pinned)].slice(0, 3);
-                    
-                    lb.innerHTML = '';
-                    top3.forEach((agent, index) => {
-                        let isMe = agent.id === sessionPin ? '<span class="badge badge-info" style="margin-left:8px;">YOU</span>' : '';
-                        let style = index === 0 ? 'border: 1px solid var(--accent-yellow); background: rgba(255, 184, 34, 0.05);' : 'border: 1px solid var(--border-light); background: #f9fafb;';
-                        lb.innerHTML += `
-                            <div style="display:flex; justify-content:space-between; align-items:center; padding:15px; border-radius:8px; ${style}">
-                                <div style="display:flex; align-items:center; gap:12px;">
-                                    <div style="font-weight:900; font-size:16px; color:var(--text-dark);">#${index+1}</div>
-                                    <div style="font-weight:700; font-size:14px; color:var(--text-dark);">UID: ${agent.id} ${isMe}</div>
-                                </div>
-                                <div style="font-size:15px; color:var(--accent-green); font-weight:700; font-family:monospace;">₹${agent.score}</div>
-                            </div>
-                        `;
-                    });
-                }
-            });
+                const isBad = String(d.status).toUpperCase().includes('DROP') || String(d.status).toUpperCase().includes('NEG');
+                const relyHtml = (d.rely && d.rely !== 'None' && d.rely !== '-') ? `<div class="rely-banner">⚠️ RELY NOTICE: ${d.rely}</div>` : '';
 
-            // FULL 19-COLUMN PERSONAL DATA & VIP TIER
-            onValue(ref(db, 'agent_data/' + sessionPin), (snapshot) => {
-                const container = document.getElementById('dataContainer');
-                if (snapshot.exists()) {
-                    const d = snapshot.val();
-                    const profColor = parseFloat(d.d_prof) < 0 ? 'var(--accent-red)' : 'var(--accent-green)';
-                    
-                    let badgeClass = 'badge-success';
-                    if(String(d.status).toUpperCase().includes('NEGATIVE') || String(d.status).toUpperCase().includes('DROP')) { badgeClass = 'badge-danger'; }
-
-                    let oProf = parseFloat(d.o_prof) || 0;
-                    let vipBadge = document.getElementById('vipBadgeDisplay');
-                    if(oProf >= 100000) { vipBadge.innerHTML = 'DIAMOND 💎'; vipBadge.style.background = '#06b6d4'; vipBadge.style.color = '#fff'; }
-                    else if(oProf >= 50000) { vipBadge.innerHTML = 'GOLD 🥇'; vipBadge.style.background = 'var(--accent-yellow)'; vipBadge.style.color = '#000'; }
-                    else if(oProf >= 10000) { vipBadge.innerHTML = 'SILVER 🥈'; vipBadge.style.background = '#9ca3af'; vipBadge.style.color = '#fff'; }
-                    else { vipBadge.innerHTML = 'BRONZE 🥉'; vipBadge.style.background = '#d97706'; vipBadge.style.color = '#fff'; }
-
-                    container.innerHTML = `
-                        <div class="card fade-in">
-                            <div class="card-header"><i class="fas fa-id-badge" style="color:var(--header-bg);"></i> Network Identity</div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
-                                <div><span class="badge ${badgeClass}" style="font-size:13px; padding:6px 12px;">STATUS: ${d.status}</span></div>
-                                <h2 style="color:${profColor}; margin:0; font-family:monospace; font-size: 28px;">₹ ${d.d_prof} <span style="font-size:11px; color:var(--text-muted); display:block; text-align:right; font-family:'Open Sans',sans-serif;">DAILY PROFIT</span></h2>
-                            </div>
-                            
-                            <h4 style="margin:20px 0 10px; font-size:13px; color:var(--header-bg); border-bottom:1px solid var(--border-light); padding-bottom:5px; text-transform:uppercase;">Daily Operations</h4>
-                            <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-                                <div class="stat-box-sm"><span>Daily Deposit</span><strong>₹ ${d.d_depo}</strong></div>
-                                <div class="stat-box-sm"><span>Y-Daily Deposit</span><strong>₹ ${d.y_daily}</strong></div>
-                                <div class="stat-box-sm"><span>Daily Withdraw</span><strong>₹ ${d.d_with}</strong></div>
-                                <div class="stat-box-sm"><span>Total T.O</span><strong>${d.t_to}</strong></div>
-                            </div>
-
-                            <h4 style="margin:20px 0 10px; font-size:13px; color:var(--header-bg); border-bottom:1px solid var(--border-light); padding-bottom:5px; text-transform:uppercase;">Lifetime Financials</h4>
-                            <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-                                <div class="stat-box-sm"><span>Overall Profit</span><strong style="color:var(--accent-green);">₹ ${d.o_prof}</strong></div>
-                                <div class="stat-box-sm"><span>Overall Deposit</span><strong>₹ ${d.o_depo}</strong></div>
-                                <div class="stat-box-sm"><span>Overall Withdraw</span><strong>₹ ${d.o_with}</strong></div>
-                                <div class="stat-box-sm"><span>Avg Recharge</span><strong>₹ ${d.avg}</strong></div>
-                            </div>
-
-                            <h4 style="margin:20px 0 10px; font-size:13px; color:var(--header-bg); border-bottom:1px solid var(--border-light); padding-bottom:5px; text-transform:uppercase;">Network Activity</h4>
-                            <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-                                <div class="stat-box-sm"><span>Active Member</span><strong>${d.active_m}</strong></div>
-                                <div class="stat-box-sm"><span>Y-Active</span><strong>${d.y_active}</strong></div>
-                                <div class="stat-box-sm"><span>Y-Registered</span><strong>${d.y_reg}</strong></div>
-                                <div class="stat-box-sm"><span>Profits w/o MB</span><strong>₹ ${d.p_womb}</strong></div>
-                            </div>
-
-                            <h4 style="margin:20px 0 10px; font-size:13px; color:var(--header-bg); border-bottom:1px solid var(--border-light); padding-bottom:5px; text-transform:uppercase;">Conversions & Metrics</h4>
-                            <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap:10px;">
-                                <div class="stat-box-sm"><span>1st Depo</span><strong>${d.depo_1}</strong></div>
-                                <div class="stat-box-sm"><span>2nd Depo</span><strong>${d.depo_2}</strong></div>
-                                <div class="stat-box-sm"><span>3rd Depo</span><strong>${d.depo_3}</strong></div>
-                                <div class="stat-box-sm"><span>Lottery T.O %</span><strong>${d.lot_per}%</strong></div>
-                            </div>
+                document.getElementById('dataContainer').innerHTML = `
+                    <div class="stat-card" style="background:var(--forest); color:#fff; border:none;">
+                        <div class="stat-top"><span class="stat-label" style="color:#a7f3d0;">Final salary</span><span class="mono" style="font-size:11px; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,0.15);">${d.status || 'NORMAL'}</span></div>
+                        <div class="stat-bottom">
+                            <span class="stat-val" style="color:#fff; font-size:32px;">₹${fSal.toLocaleString('en-IN')}</span>
+                            <span class="mono" style="font-size:12px; color:#a7f3d0;">Daily Sal: ₹${dSal.toLocaleString('en-IN')}</span>
                         </div>
-                    `;
-                }
+                    </div>
+
+                    ${relyHtml}
+
+                    <div class="stat-card">
+                        <div class="stat-top"><span class="stat-label">Daily profit</span><div class="stat-icon"><i class="fas fa-chart-line"></i></div></div>
+                        <div class="stat-bottom"><span class="stat-val">₹${dProf.toLocaleString('en-IN')}</span><span class="mono" style="font-size:12px; color:${dProf<0?'var(--red)':'var(--green)'};">${dProf<0?'↘ Negative':'↗ Positive'}</span></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top"><span class="stat-label">Active members</span><div class="stat-icon"><i class="fas fa-users"></i></div></div>
+                        <div class="stat-bottom"><span class="stat-val">${act}</span><span class="mono" style="font-size:12px; color:var(--muted);">Y-Active: ${d.y_active ?? 0}</span></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="sec-title"><span>High Salary Conditions</span><span style="color:${allPassed?'var(--green)':'var(--amber)'};">${passedCount}/8 Met</span></div>
+                        <div class="cond-list">
+                            ${checks.map(c => `<div class="cond-item ${c.ok?'pass':'fail'}"><span>${c.ok?'✅':'❌'} ${c.label}</span><span class="mono">${c.val}</span></div>`).join('')}
+                        </div>
+                        ${auditHtml}
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="sec-title"><span>Daily Operations</span></div>
+                        <div class="grid-2">
+                            <div class="m-box"><span>Daily Deposit</span><strong>₹${Number(d.d_depo||0).toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Y-Daily Deposit</span><strong>₹${Number(d.y_daily||0).toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Daily Withdraw</span><strong>₹${Number(d.d_with||0).toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Total T.O</span><strong>${Number(d.t_to||0).toLocaleString('en-IN')}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="sec-title"><span>Overall & Team Balance</span></div>
+                        <div class="grid-2">
+                            <div class="m-box"><span>Team Balance</span><strong>₹${tBal.toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Overall Profit</span><strong style="color:var(--green);">₹${oProf.toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Overall Deposit</span><strong>₹${Number(d.o_depo||0).toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Overall Withdraw</span><strong>₹${Number(d.o_with||0).toLocaleString('en-IN')}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="sec-title"><span>Deposits & Ratios</span></div>
+                        <div class="grid-3" style="margin-bottom:10px;">
+                            <div class="m-box"><span>1st Depo</span><strong>${d1}</strong></div>
+                            <div class="m-box"><span>2nd Depo</span><strong>${d2}</strong></div>
+                            <div class="m-box"><span>3rd Depo</span><strong>${d3}</strong></div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="m-box"><span>Register</span><strong>${reg}</strong></div>
+                            <div class="m-box"><span>Avg Rechg</span><strong>${d.avg ?? 0}</strong></div>
+                            <div class="m-box"><span>Lottery %</span><strong style="color:${lot<3?'var(--red)':'var(--green)'};">${lot}%</strong></div>
+                        </div>
+                    </div>
+                `;
             });
 
-            // Gifts
-            onValue(ref(db, 'gift_codes'), (snapshot) => {
-                const container = document.getElementById('giftCodesContainer');
-                container.innerHTML = '';
-                if(snapshot.exists()) {
-                    snapshot.forEach(child => {
-                        const d = child.val();
-                        container.innerHTML += `
-                            <div style="background:#fff; border:2px dashed var(--accent-green); padding:20px; border-radius:8px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
-                                <div>
-                                    <div style="font-family:monospace; font-size:20px; font-weight:900; color:var(--text-dark); letter-spacing:1px;">${child.key}</div>
-                                    <div style="font-size:12px; color:var(--text-muted); font-weight:600; margin-top:5px;">${d.condition}</div>
-                                </div>
-                                <div style="color:white; font-weight:700; font-size:18px; background:var(--accent-green); padding:8px 15px; border-radius:6px;">₹${d.amount}</div>
-                            </div>`;
+            onValue(ref(db, 'gift_codes'), snap => {
+                const c = document.getElementById('giftCodesContainer');
+                c.innerHTML = '';
+                if (snap.exists()) {
+                    snap.forEach(ch => {
+                        const d = ch.val();
+                        c.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1.5px dashed var(--forest); border-radius:12px; margin-bottom:10px; text-align:left;">
+                            <div><b>${ch.key}</b><div style="font-size:11px; color:var(--muted);">${d.condition}</div></div>
+                            <span style="background:var(--forest); color:#fff; padding:6px 12px; border-radius:8px; font-weight:700;">₹${d.amount}</span>
+                        </div>`;
                     });
-                } else container.innerHTML = '<div style="text-align:center; padding: 30px; color:var(--text-muted); font-size:14px; font-weight:600;">Vault is empty.</div>';
+                } else c.innerHTML = 'No active codes.';
             });
 
-            // Tickets & RFI
-            onValue(ref(db, 'tickets'), (snapshot) => {
-                const container = document.getElementById('myTicketsContainer');
+            onValue(ref(db, 'tickets'), snap => {
+                const c = document.getElementById('myTicketsContainer');
                 let html = '';
-                if(snapshot.exists()) {
-                    snapshot.forEach(child => {
-                        const t = child.val();
-                        if(t.agent_pin === sessionPin) {
-                            let badgeC = t.status === 'Resolved' || t.status === 'Done' ? 'badge-success' : (t.status === 'Reject' ? 'badge-danger' : 'badge-warning');
-                            
-                            let rfiHtml = '';
-                            if(t.info_request) {
-                                if(t.info_request.status === 'requested') {
-                                    let placeholder = t.info_request.requested_type.includes('Photo') ? 'Paste Image Link...' : `Enter ${t.info_request.requested_type}...`;
-                                    rfiHtml = `
-                                        <div style="background:rgba(59,130,246,0.05); border:1px dashed var(--accent-blue); border-radius:8px; padding:15px; margin-top:15px;">
-                                            <div style="font-size:12px; font-weight:700; color:var(--accent-blue); margin-bottom:8px; text-transform:uppercase;"><i class="fas fa-exclamation-triangle"></i> Manager Action Required:</div>
-                                            <div style="font-size:13px; color:var(--text-dark); font-style:italic; margin-bottom:15px; padding:10px; background:white; border-radius:6px; border-left:3px solid var(--accent-blue);">"${t.info_request.message}"</div>
-                                            <div style="display:flex; gap:10px;">
-                                                <input type="text" id="replyInput_${child.key}" placeholder="${placeholder}" class="form-control" autocomplete="off">
-                                                <button onclick="window.sendRfiReply('${child.key}')" class="btn btn-primary" style="width:auto;"><i class="fas fa-paper-plane"></i></button>
-                                            </div>
-                                        </div>
-                                    `;
-                                } else if(t.info_request.status === 'replied') {
-                                    rfiHtml = `<div style="background:rgba(16,185,129,0.05); border:1px solid var(--accent-green); border-radius:6px; padding:12px; margin-top:15px; font-size:12px; color:var(--accent-green); font-weight:700; display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle"></i> Info Sent to Manager.</div>`;
-                                }
-                            }
-
-                            html += `
-                                <div class="ticket-item">
-                                    <div class="ticket-header">
-                                        <div>
-                                            <div style="font-size:14px; font-weight:700; color:var(--text-dark); text-transform:uppercase;">${t.type}</div>
-                                            <div style="font-size:12px; color:var(--text-muted); font-family:monospace; font-weight:600; margin-top:3px;">UID: ${t.uid}</div>
-                                        </div>
-                                        <div><span class="badge ${badgeC}">${t.status}</span></div>
-                                    </div>
-                                    ${rfiHtml}
-                                </div>
-                            `;
+                if (snap.exists()) {
+                    snap.forEach(ch => {
+                        const t = ch.val();
+                        if (t.agent_pin === sessionPin) {
+                            html += `<div style="text-align:left; padding:12px; border:1px solid var(--border); border-radius:12px; margin-bottom:10px;">
+                                <div style="display:flex; justify-content:space-between;"><b>${t.type}</b><span style="color:var(--forest); font-weight:700;">${t.status}</span></div>
+                                <div style="font-size:11px; color:var(--muted); margin-top:4px;">UID: ${t.uid} · ${t.detail}</div>
+                            </div>`;
                         }
                     });
                 }
-                container.innerHTML = html || '<div style="text-align:center; padding: 20px; color:var(--text-muted); font-size:14px; font-weight:600;">No active logs.</div>';
+                c.innerHTML = html || 'No tickets yet.';
             });
         }
 
-        // Submit Ticket
-        document.getElementById('ticketForm').addEventListener('submit', async (e) => {
+        document.getElementById('ticketForm').addEventListener('submit', async e => {
             e.preventDefault();
-            if(!sessionPin) return;
-            const btn = e.target.querySelector('button[type="submit"]');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-
-            try {
-                await set(push(ref(db, 'tickets')), {
-                    agent_pin: sessionPin,
-                    type: document.getElementById('t_type').value,
-                    uid: document.getElementById('t_uid').value,
-                    detail: document.getElementById('t_detail').value,
-                    status: "Pending",
-                    timestamp: new Date().toISOString()
-                });
-                showToast("Request Transmitted!", "success");
-                e.target.reset();
-            } catch (err) { showToast("Error.", "error"); }
-            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Transmit Request';
+            await set(push(ref(db, 'tickets')), {
+                agent_pin: sessionPin, type: document.getElementById('t_type').value,
+                uid: document.getElementById('t_uid').value, detail: document.getElementById('t_detail').value,
+                status: 'Pending', timestamp: new Date().toISOString()
+            });
+            showToast("Ticket Submitted!"); e.target.reset();
         });
-
-        // Send RFI Reply
-        window.sendRfiReply = async function(ticketId) {
-            const inputVal = document.getElementById(`replyInput_${ticketId}`).value.trim();
-            if(!inputVal) return showToast("Please enter the detail.", "error");
-
-            try {
-                await update(ref(db, `tickets/${ticketId}/info_request`), { status: 'replied', reply_data: inputVal, replied_at: new Date().toISOString() });
-                await update(ref(db, `tickets/${ticketId}`), { status: 'Checking' });
-                showToast("Detail transmitted!", "success");
-            } catch(err) { showToast("Network Error", "error"); }
-        }
     </script>
 </body>
 </html>
