@@ -3,167 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Occaecat Admin | Secure Gateway</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>TEAM RJ26 X BDG GAME | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
-        :root { 
-            --header-bg: #5b9bd5;
-            --primary-hover: #4a8ac2;
-            --bg-main: #f4f5f7;
-            --text-dark: #333333;
-            --text-muted: #888888;
-            --card-bg: #ffffff;
-            --border-light: #e5e7eb;
-            --accent-yellow: #ffb822;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
+        :root {
+            --bg: #f4f7f4;
+            --surface: #ffffff;
+            --forest: #143d29;
+            --forest-dark: #0e2a1c;
+            --text: #111814;
+            --muted: #6b7871;
+            --border: #e5ebe7;
+            --green: #15803d;
+            --green-bg: #eaf6ee;
+            --red: #dc2626;
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
-            background-color: var(--bg-main); 
-            color: var(--text-dark); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-            background-image: linear-gradient(135deg, #f4f5f7 0%, #e2e8f0 100%);
-        }
-        
-        input, button { outline: none; border: none; font-family: inherit; }
-
-        /* Toast Notification */
-        #toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 9999; transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); display: flex; align-items: center; gap: 10px; }
-        #toast.show { top: 30px; }
-
-        /* Gateway Container */
-        .gateway-box { 
-            width: 100%; 
-            max-width: 400px; 
-            background: var(--card-bg); 
-            padding: 40px 35px; 
-            border-radius: 12px; 
-            text-align: center; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
-            border: 1px solid var(--border-light);
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
-            margin: 20px;
-        }
-
-        @keyframes slideUp { 
-            0% { opacity: 0; transform: translateY(30px); } 
-            100% { opacity: 1; transform: translateY(0); } 
-        }
-
-        /* Branding */
-        .brand-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--header-bg);
-            color: white;
-            font-size: 32px;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(91, 155, 213, 0.3);
-        }
-
-        .gateway-title { font-size: 22px; color: var(--text-dark); font-weight: 800; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
-        .sub-text { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 30px; }
-
-        /* Input Field */
-        .input-group { margin-bottom: 25px; text-align: left; }
-        .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .pin-input { 
-            width: 100%; 
-            padding: 15px 20px; 
-            background: #f9fafb; 
-            border: 2px solid #d1d5db; 
-            border-radius: 8px; 
-            color: var(--text-dark); 
-            font-size: 28px; 
-            text-align: center; 
-            letter-spacing: 15px; 
-            font-weight: 800; 
-            transition: 0.3s; 
-        }
-        
-        .pin-input:focus { 
-            border-color: var(--header-bg); 
-            background: white;
-            box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.15); 
-        }
-        
-        .pin-input::placeholder { color: #cbd5e1; font-size: 24px; letter-spacing: 10px; }
-
-        /* Action Button */
-        .btn-primary { 
-            width: 100%; 
-            padding: 16px; 
-            background: var(--header-bg); 
-            color: white; 
-            border-radius: 8px; 
-            font-size: 15px; 
-            font-weight: 700; 
-            cursor: pointer; 
-            transition: 0.2s; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            box-shadow: 0 4px 10px rgba(91, 155, 213, 0.3);
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            padding: 20px;
         }
-        
-        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(91, 155, 213, 0.4); }
-        .btn-primary:active { transform: translateY(0); }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input, button { outline: none; font-family: inherit; }
 
-        /* Decorative Nodes */
-        .system-tags { display: flex; justify-content: center; gap: 15px; margin-top: 25px; border-top: 1px solid var(--border-light); padding-top: 20px; }
-        .tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .tag.master { background: rgba(255, 184, 34, 0.1); color: #d97706; border: 1px solid #d97706; }
-        .tag.teacher { background: rgba(59, 130, 246, 0.1); color: var(--header-bg); border: 1px solid var(--header-bg); }
-        .tag.agent { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        #toast {
+            position: fixed; top: -80px; left: 50%; transform: translateX(-50%);
+            background: var(--forest-dark); color: #fff; padding: 12px 22px;
+            border-radius: 50px; font-size: 13px; font-weight: 600; z-index: 9999;
+            transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); white-space: nowrap;
+        }
+        #toast.show { top: 24px; }
 
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px 28px;
+            box-shadow: 0 12px 32px rgba(17, 24, 20, 0.05);
+            text-align: center;
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-badge {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: var(--forest); color: #d1fae5;
+            display: inline-grid; place-items: center;
+            font-weight: 800; font-size: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(20, 61, 41, 0.2);
+        }
+
+        .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
+        .brand-sub { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 6px; }
+
+        .live-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #f8faf8; border: 1px solid var(--border);
+            padding: 5px 12px; border-radius: 20px;
+            font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace;
+            color: var(--muted); margin: 16px 0 26px;
+        }
+        .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+
+        .field { text-align: left; margin-bottom: 18px; }
+        .field label {
+            display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+            font-family: 'JetBrains Mono', monospace; text-transform: uppercase;
+            margin-bottom: 8px; letter-spacing: 0.5px;
+        }
+        .pin-input {
+            width: 100%; padding: 15px 16px;
+            background: #f9fbf9; border: 1.5px solid var(--border);
+            border-radius: 14px; font-size: 24px; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center; letter-spacing: 10px; color: var(--text);
+            transition: 0.2s;
+        }
+        .pin-input:focus { border-color: var(--forest); background: #fff; box-shadow: 0 0 0 4px var(--green-bg); }
+        .pin-input::placeholder { color: #cbd5cf; letter-spacing: 8px; }
+
+        .btn-login {
+            width: 100%; padding: 15px; border: none; border-radius: 14px;
+            background: var(--forest); color: #fff;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-login:hover { background: var(--forest-dark); }
+        .btn-login:active { transform: scale(0.98); }
+
+        .role-tags {
+            display: flex; justify-content: center; gap: 8px;
+            margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+        }
+        .tag {
+            font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace;
+            padding: 4px 10px; border-radius: 8px;
+            background: #f4f7f4; color: var(--muted); border: 1px solid var(--border);
+        }
     </style>
 </head>
 <body>
 
-    <div id="toast"><i id="toastIcon"></i> <span id="toastMsg"></span></div>
+    <div id="toast"></div>
 
-    <!-- MAIN GATEWAY UI -->
-    <div class="gateway-box">
-        
-        <div class="brand-icon">
-            <i class="fas fa-layer-group"></i>
-        </div>
-        
-        <div class="gateway-title">Occaecat Admin</div>
-        <p class="sub-text">Unified Secure Gateway</p>
-        
-        <div class="input-group">
-            <label>Secure Access PIN</label>
-            <input type="password" id="universalPin" class="pin-input" placeholder="••••" autocomplete="off" inputmode="numeric" maxlength="8">
-        </div>
-        
-        <button class="btn-primary" id="loginBtn">Authenticate <i class="fas fa-arrow-right"></i></button>
+    <div class="login-card">
+        <div class="brand-badge">RJ</div>
+        <div class="brand-title">TEAM RJ26 X BDG GAME</div>
+        <div class="brand-sub">Unified Access Gateway</div>
 
-        <div class="system-tags">
-            <div class="tag master">Head</div>
-            <div class="tag teacher">Teacher</div>
-            <div class="tag agent">Agent</div>
+        <div class="live-pill">
+            <span class="live-dot"></span> Server Online
+        </div>
+
+        <div class="field">
+            <label>Member ID / Access PIN</label>
+            <input type="password" id="universalPin" class="pin-input" placeholder="••••" autocomplete="off" inputmode="numeric" maxlength="12">
+        </div>
+
+        <button class="btn-login" id="loginBtn">
+            Sign In <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="role-tags">
+            <span class="tag">Head</span>
+            <span class="tag">Teacher</span>
+            <span class="tag">Agent</span>
         </div>
     </div>
 
-    <!-- Firebase SDK & Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -176,85 +159,69 @@
         };
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-
-        // LIVE GITHUB BASE URL (Trailing slash included)
         const BASE_URL = "https://adarshrajput1078.github.io/Devagent/";
 
-        window.showToast = function(msg, type="success") {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = msg;
-            document.getElementById('toastIcon').className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
-            toast.style.background = type === 'error' ? '#ef4444' : '#333';
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
+        window.showToast = (msg, err = false) => {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.background = err ? '#dc2626' : '#0e2a1c';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        };
 
         document.getElementById('loginBtn').addEventListener('click', async () => {
-            const pin = document.getElementById('universalPin').value.trim();
+            const pin = document.getElementById('universalPin').value.trim().toUpperCase();
             const btn = document.getElementById('loginBtn');
 
-            if (!pin) { showToast("Access Denied: PIN Required", "error"); return; }
+            if (!pin) return showToast("Please enter your PIN / Member ID", true);
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Verifying...';
 
             try {
-                // GOD MODE BYPASS
                 if (pin === '666') {
                     await set(ref(db, 'users/666'), { role: 'head', status: 'active' });
-                    showToast("Master Auth Accepted", "success");
-                    setTimeout(() => {
-                        localStorage.setItem('activeSessionPin', pin);
-                        window.location.href = BASE_URL + 'Head.html'; 
-                    }, 1200);
-                    return; 
+                    showToast("Welcome, Head Admin");
+                    localStorage.setItem('activeSessionPin', pin);
+                    setTimeout(() => window.location.href = BASE_URL + 'Head.html', 900);
+                    return;
                 }
 
-                // NORMAL USERS (Teacher & Agent)
                 const snapshot = await get(ref(db, 'users/' + pin));
-                
                 if (snapshot.exists()) {
-                    const userData = snapshot.val();
-                    
-                    if (userData.status === 'banned') {
-                        showToast("Alert: Account Banned", "error");
+                    const user = snapshot.val();
+                    if (user.status === 'banned') {
+                        showToast("Account Suspended", true);
                         document.getElementById('universalPin').value = '';
-                    } 
-                    else if (userData.role === 'head') {
-                        showToast("Master Auth Accepted", "success");
-                        setTimeout(() => {
-                            localStorage.setItem('activeSessionPin', pin);
-                            window.location.href = BASE_URL + 'Head.html'; 
-                        }, 1200);
+                    } else if (user.role === 'head') {
+                        showToast("Welcome, Head Admin");
+                        localStorage.setItem('activeSessionPin', pin);
+                        setTimeout(() => window.location.href = BASE_URL + 'Head.html', 900);
+                    } else if (user.role === 'teacher') {
+                        showToast("Opening Support Desk...");
+                        localStorage.setItem('activeSessionPin', pin);
+                        setTimeout(() => window.location.href = BASE_URL + 'Teacher.html', 900);
+                    } else if (user.role === 'agent') {
+                        showToast("Opening Agent Portal...");
+                        localStorage.setItem('activeSessionPin', pin);
+                        setTimeout(() => window.location.href = BASE_URL + 'Agent.html', 900);
+                    } else {
+                        showToast("Unknown Role", true);
                     }
-                    else if (userData.role === 'teacher') {
-                        showToast("Routing to Manager Node...", "success");
-                        setTimeout(() => {
-                            localStorage.setItem('activeSessionPin', pin);
-                            window.location.href = BASE_URL + 'Teacher.html'; 
-                        }, 1200);
-                    } 
-                    else if (userData.role === 'agent') {
-                        showToast("Routing to Worker Node...", "success");
-                        setTimeout(() => {
-                            localStorage.setItem('activeSessionPin', pin);
-                            window.location.href = BASE_URL + 'Agent.html';
-                        }, 1200);
-                    } 
-                    else { showToast("System Error: Unknown Role", "error"); }
                 } else {
-                    showToast("Access Denied: Invalid PIN", "error");
+                    showToast("Invalid PIN / Member ID", true);
                     document.getElementById('universalPin').value = '';
                 }
-            } catch (error) { showToast("Connection to Server Lost", "error"); }
+            } catch (e) {
+                showToast("Connection Error", true);
+            }
 
             setTimeout(() => {
-                if(btn.innerHTML.includes('Verifying')) {
-                    btn.innerHTML = 'Authenticate <i class="fas fa-arrow-right"></i>';
+                if (btn.innerHTML.includes('Verifying')) {
+                    btn.innerHTML = 'Sign In <i class="fas fa-arrow-right"></i>';
                 }
-            }, 2000);
+            }, 1800);
         });
 
-        // Allow 'Enter' key to login
-        document.getElementById('universalPin').addEventListener('keypress', function (e) {
+        document.getElementById('universalPin').addEventListener('keypress', e => {
             if (e.key === 'Enter') document.getElementById('loginBtn').click();
         });
     </script>
