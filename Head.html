@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Master Head | Admin Panel</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>TEAM RJ26 X BDG GAME | Head Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- EXCEL SHEETJS LIBRARY -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-    <!-- STRICT AUTH GUARD -->
     <script>
         if (!localStorage.getItem('activeSessionPin')) {
             window.location.replace('https://adarshrajput1078.github.io/Devagent/index.html');
@@ -19,427 +16,332 @@
 
     <style>
         :root {
-            --sidebar-bg: #2b323c;
-            --sidebar-hover: #1e2329;
-            --header-bg: #5b9bd5;
-            --bg-main: #f4f5f7;
-            --text-dark: #333333;
-            --text-muted: #888888;
-            --accent-yellow: #ffb822;
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --card-bg: #ffffff;
-            --border-light: #e5e7eb;
+            --bg: #f4f7f4;
+            --surface: #ffffff;
+            --forest: #143d29;
+            --forest-dark: #0e2a1c;
+            --sidebar: #161c19;
+            --text: #111814;
+            --muted: #6b7871;
+            --border: #e5ebe7;
+            --green: #15803d;
+            --green-bg: #eaf6ee;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --amber: #b45309;
+            --amber-bg: #fffbeb;
         }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg-main); color: var(--text-dark); overflow-x: hidden; display: flex; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding-bottom: 85px; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
         .hidden { display: none !important; }
-        input, select, button { outline: none; font-family: inherit; }
+        input, select, button, textarea { outline: none; font-family: inherit; }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
-
-        /* Toast */
-        #toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 99999; transition: 0.5s; display: flex; align-items: center; gap: 10px; }
+        #toast { position: fixed; top: -80px; left: 50%; transform: translateX(-50%); background: var(--forest-dark); color: #fff; padding: 12px 22px; border-radius: 50px; font-size: 13px; font-weight: 600; z-index: 9999; transition: 0.35s; box-shadow: 0 10px 25px rgba(0,0,0,0.15); white-space: nowrap; }
         #toast.show { top: 20px; }
 
-        /* VIP LOADER */
-        #vipLoader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: white; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-        .loader-ring { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top-color: var(--header-bg); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
-        .loader-text { font-size: 14px; font-weight: 700; color: var(--header-bg); letter-spacing: 1px; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        #vipLoader { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+        .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--forest); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* SIDEBAR */
-        .sidebar { width: 260px; background: var(--sidebar-bg); height: 100vh; position: fixed; left: -260px; top: 0; z-index: 1000; transition: left 0.3s ease; display: flex; flex-direction: column; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+        /* Top Greeting Header (Minimalist Style) */
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .top-left { display: flex; align-items: center; gap: 12px; }
+        .brand-badge { width: 40px; height: 40px; border-radius: 12px; background: var(--forest); color: #d1fae5; display: grid; place-items: center; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+        .greet-title { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+        .greet-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+        .top-right { display: flex; align-items: center; gap: 10px; }
+        .icon-circle { width: 36px; height: 36px; border-radius: 50%; background: #eef2ef; color: var(--text); border: none; display: grid; place-items: center; cursor: pointer; font-size: 14px; font-weight: 700; }
+
+        /* Slide-out Dark Sidebar */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 90; opacity: 0; pointer-events: none; transition: 0.25s; }
+        .overlay.active { opacity: 1; pointer-events: all; }
+        .sidebar { position: fixed; top: 0; left: -275px; width: 265px; height: 100vh; background: var(--sidebar); color: #fff; z-index: 100; transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; padding: 20px 14px; }
         .sidebar.active { left: 0; }
-        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.5); z-index: 999; display: none; opacity: 0; transition: 0.3s; }
-        .sidebar-overlay.active { display: block; opacity: 1; }
-        
-        .sidebar-brand { height: 60px; background: #232931; display: flex; align-items: center; padding: 0 20px; color: white; font-size: 20px; font-weight: 700; gap: 12px; }
-        .sidebar-brand i { color: var(--accent-yellow); }
-        
-        .user-info { padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .user-icon { width: 60px; height: 60px; background: var(--header-bg); border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; color: white; font-size: 24px; margin-bottom: 10px; }
-        .user-info h4 { color: white; font-size: 15px; }
-        .user-info p { color: var(--accent-yellow); font-size: 12px; font-weight: 600; margin-top: 5px; }
+        .side-brand { padding: 8px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 14px; }
+        .side-brand h3 { font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+        .side-brand span { font-size: 11px; color: #86efac; font-family: 'JetBrains Mono', monospace; }
+        .side-list { list-style: none; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .side-list li { padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #9ca3af; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; }
+        .side-list li:hover, .side-list li.active { background: rgba(255,255,255,0.08); color: #fff; }
+        .side-list li.active i { color: #4ade80; }
+        .side-list li i { width: 18px; text-align: center; }
 
-        .sidebar-nav { list-style: none; padding: 10px 0; overflow-y: auto; flex: 1; }
-        .sidebar-nav li { padding: 15px 20px; color: #a9b3c4; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 15px; cursor: pointer; border-left: 4px solid transparent; transition: 0.2s; }
-        .sidebar-nav li:hover { background: var(--sidebar-hover); color: white; }
-        .sidebar-nav li.active { background: var(--sidebar-hover); color: white; border-left-color: var(--accent-yellow); }
-        .sidebar-nav li i { width: 20px; text-align: center; font-size: 16px; }
+        .container { max-width: 1050px; margin: 0 auto; padding: 20px 16px; }
 
-        /* MAIN WRAPPER */
-        .main-wrapper { flex: 1; min-height: 100vh; display: flex; flex-direction: column; width: 100%; transition: 0.3s; }
-        
-        /* HEADER */
-        .header { background: var(--header-bg); height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .menu-toggle { background: transparent; border: none; color: white; font-size: 24px; cursor: pointer; }
-        .header-right { display: flex; align-items: center; gap: 20px; }
-        .logout-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-        .logout-btn:hover { background: var(--accent-red); }
+        /* Overview Header */
+        .overview-head { margin-bottom: 18px; }
+        .overview-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+        .overview-date { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+        .live-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; margin-top: 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
 
-        /* CONTENT AREA */
-        .content { padding: 20px; flex: 1; overflow-y: auto; }
-        .page-title { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        /* Minimalist Stat Cards Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        @media(max-width: 520px) { .stats-grid { grid-template-columns: 1fr; } }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 2px 10px rgba(17,24,20,0.025); display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; }
+        .stat-top { display: flex; justify-content: space-between; align-items: center; }
+        .stat-label { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+        .stat-icon { width: 34px; height: 34px; border-radius: 10px; background: #eef2ef; color: var(--forest); display: grid; place-items: center; font-size: 14px; }
+        .stat-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16px; }
+        .stat-val { font-size: 24px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--text); letter-spacing: -0.5px; }
+        .trend { font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .trend.up { color: var(--green); }
+        .trend.down { color: var(--red); }
 
-        /* CARDS */
-        .card { background: var(--card-bg); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-light); }
-        .card-header { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 10px; }
-        
-        /* STATS GRID */
-        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .stat-box { display: flex; align-items: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-light); gap: 15px; }
-        .stat-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 22px; flex-shrink: 0; }
-        .bg-green { background: var(--accent-green); } .bg-yellow { background: var(--accent-yellow); } .bg-blue { background: var(--accent-blue); } .bg-red { background: var(--accent-red); }
-        .stat-info { display: flex; flex-direction: column; }
-        .stat-val { font-size: 22px; font-weight: 700; color: var(--text-dark); }
-        .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+        /* Standard Cards & Forms */
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(17,24,20,0.025); }
+        .card-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media(max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; margin-bottom: 6px; }
+        .input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: #f9fbf9; transition: 0.2s; }
+        .input:focus { border-color: var(--forest); background: #fff; }
 
-        /* FORMS */
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
-        @media(max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; }
-        .form-control { width: 100%; padding: 12px 15px; background: white; border: 1px solid #d1d5db; border-radius: 6px; color: var(--text-dark); font-size: 14px; transition: 0.2s; }
-        .form-control:focus { border-color: var(--header-bg); box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.1); }
-        
-        .btn { padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-        .btn-primary { background: var(--header-bg); color: white; } .btn-primary:hover { background: #4a8ac2; }
-        .btn-warning { background: var(--accent-yellow); color: white; }
-        .btn-success { background: var(--accent-green); color: white; }
-        .btn-outline { background: white; border: 1px solid #d1d5db; color: var(--text-dark); } .btn-outline:hover { background: #f9fafb; border-color: #9ca3af; }
+        .btn { width: 100%; padding: 13px 18px; border: none; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+        .btn-primary { background: var(--forest); color: #fff; }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-soft { background: #eef2ef; color: var(--forest); }
+        .btn-danger { background: var(--red); color: #fff; }
+        .btn-sm { width: auto; padding: 7px 12px; font-size: 12px; border-radius: 8px; }
 
-        /* TABLES */
-        .table-responsive { overflow-x: auto; width: 100%; border-radius: 6px; border: 1px solid var(--border-light); }
-        table { width: 100%; border-collapse: collapse; min-width: 800px; background: white; }
-        th { background: #f8f9fa; color: #4b5563; font-weight: 700; font-size: 12px; text-transform: uppercase; padding: 12px 15px; text-align: left; border-bottom: 2px solid #e5e7eb; position: sticky; top: 0; white-space: nowrap; }
-        td { padding: 12px 15px; font-size: 13px; color: #374151; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
-        tr:hover { background: #f9fafb; }
-        
-        .badge { padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-        .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
-        .badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border: 1px solid var(--accent-red); }
+        /* Upload Area */
+        .upload-box { border: 1.5px dashed #b9c9bf; background: #f9fbf9; border-radius: 18px; padding: 28px 18px; text-align: center; margin-bottom: 16px; }
+        .sync-summary { background: var(--green-bg); border: 1px solid #bbf7d0; color: var(--forest-dark); padding: 12px 14px; border-radius: 12px; font-size: 12px; font-family: 'JetBrains Mono', monospace; margin-top: 14px; text-align: left; }
 
-        .action-icon { width: 30px; height: 30px; border-radius: 4px; border: none; display: inline-flex; justify-content: center; align-items: center; cursor: pointer; color: white; font-size: 12px; margin-right: 5px; }
-        .bg-red { background: var(--accent-red); } .bg-blue { background: var(--header-bg); }
+        /* Tables */
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; background: #fff; }
+        th { background: #f6f9f7; color: var(--muted); font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #f0f4f1; white-space: nowrap; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+        .b-green { background: var(--green-bg); color: var(--green); }
+        .b-red { background: var(--red-bg); color: var(--red); }
+        .b-amber { background: var(--amber-bg); color: var(--amber); }
 
-        /* EXCEL IMPORT AREA */
-        .upload-area { border: 2px dashed #d1d5db; border-radius: 8px; padding: 40px 20px; text-align: center; background: #f9fafb; margin-bottom: 20px; transition: 0.3s; }
-        .upload-area:hover { border-color: var(--header-bg); background: rgba(91, 155, 213, 0.05); }
-        .upload-area i { font-size: 40px; color: var(--header-bg); margin-bottom: 10px; }
-        .upload-area h4 { font-size: 16px; color: var(--text-dark); margin-bottom: 5px; }
-
-        @media(min-width: 1024px) {
-            .sidebar { left: 0; }
-            .sidebar-overlay { display: none !important; }
-            .main-wrapper { margin-left: 260px; width: calc(100% - 260px); }
-            .menu-toggle { display: none; }
-        }
-
-        .fade-in { animation: fadeIn 0.4s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 60; }
+        .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 10px; }
+        .nav-btn i { font-size: 17px; }
+        .nav-btn.active { color: var(--forest); background: var(--green-bg); }
     </style>
 </head>
 <body>
 
-    <!-- LOADER -->
-    <div id="vipLoader">
-        <div class="loader-ring"></div>
-        <div class="loader-text">Loading Admin Panel...</div>
-    </div>
-
-    <div id="toast"><i id="toastIcon"></i> <span id="toastMsg"></span></div>
+    <div id="vipLoader"><div class="spinner"></div><div class="mono" style="font-size:12px; color:var(--muted);">TEAM RJ26 X BDG GAME...</div></div>
+    <div id="toast"></div>
 
     <!-- SIDEBAR -->
-    <div class="sidebar-overlay" id="drawerOverlay"></div>
-    <div class="sidebar" id="sideDrawer">
-        <div class="sidebar-brand">
-            <i class="fas fa-layer-group"></i> <span>Occaecat Admin</span>
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="side-brand">
+            <h3>TEAM RJ26 X BDG GAME</h3>
+            <span>MASTER CONTROL PANEL</span>
         </div>
-        <div class="user-info">
-            <div class="user-icon"><i class="fas fa-user"></i></div>
-            <h4>Head Administrator</h4>
-            <p>Master Control</p>
-        </div>
-        <ul class="sidebar-nav">
-            <li class="nav-item active" data-target="tab-dashboard"><i class="fas fa-home"></i> Dashboard</li>
-            <li class="nav-item" data-target="tab-broadcast"><i class="fas fa-bullhorn"></i> Target & Alerts</li>
-            <li class="nav-item" data-target="tab-create"><i class="fas fa-users-cog"></i> Users & Roles</li>
-            <li class="nav-item" data-target="tab-chat-approvals"><i class="fas fa-comments"></i> Support Chats</li>
-            <li class="nav-item" data-target="tab-uids"><i class="fas fa-address-book"></i> Agent Whitelist</li>
-            <li class="nav-item" data-target="tab-dataentry"><i class="fas fa-file-excel"></i> Data Import</li>
-            <li class="nav-item" data-target="tab-livedata"><i class="fas fa-table"></i> Live Database</li>
-            <li class="nav-item" data-target="tab-settings" style="color:#ef4444;"><i class="fas fa-trash-alt"></i> System Reset</li>
+        <ul class="side-list">
+            <li class="side-nav active" data-target="tab-home"><i class="fas fa-th-large"></i> Dashboard Overview</li>
+            <li class="side-nav" data-target="tab-import"><i class="fas fa-file-excel"></i> Smart Excel Sync</li>
+            <li class="side-nav" data-target="tab-data"><i class="fas fa-database"></i> Live 22-Col Database</li>
+            <li class="side-nav" data-target="tab-team"><i class="fas fa-users-cog"></i> User & Team Whitelist</li>
+            <li class="side-nav" data-target="tab-controls"><i class="fas fa-sliders-h"></i> Broadcast & Targets</li>
+            <li class="side-nav" data-target="tab-chats"><i class="fas fa-comments"></i> Support Chat Approvals</li>
+            <li class="side-nav" data-target="tab-wipe" style="color:#f87171;"><i class="fas fa-trash-alt"></i> Hard System Wipe</li>
         </ul>
-    </div>
+        <button class="btn btn-danger" id="logoutBtnSide" style="margin-top:12px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </aside>
 
-    <!-- MAIN CONTENT -->
-    <div class="main-wrapper" id="mainApp">
-        <!-- HEADER -->
-        <header class="header">
-            <button class="menu-toggle" id="menuBtn"><i class="fas fa-bars"></i></button>
-            <div style="font-size: 14px; font-weight: 600; display:flex; align-items:center; gap:8px;">
-                <i class="fas fa-bell" style="color:var(--accent-yellow);"></i> <span id="flashMessageDisplay">All systems nominal.</span>
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="top-left">
+            <div class="brand-badge" id="menuBtn" title="Menu">RJ</div>
+            <div>
+                <div class="greet-title" id="greetingText">TEAM RJ26 X BDG GAME</div>
+                <div class="greet-sub">Here's what's happening today.</div>
             </div>
-            <div class="header-right">
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-power-off"></i> Logout</button>
-            </div>
-        </header>
-
-        <!-- CONTENT -->
-        <div class="content">
-            
-            <!-- 1. DASHBOARD -->
-            <div id="tab-dashboard" class="app-tab fade-in">
-                <h2 class="page-title"><i class="fas fa-home"></i> System Overview</h2>
-                
-                <div class="stat-grid">
-                    <div class="stat-box">
-                        <div class="stat-icon bg-green"><i class="fas fa-users"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-val" id="statTotalAgents">0</span>
-                            <span class="stat-label">Total Records</span>
-                        </div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-icon bg-yellow"><i class="fas fa-wallet"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-val" id="statGlobalPL">₹ 0</span>
-                            <span class="stat-label">Global Daily Profit</span>
-                        </div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-icon bg-blue"><i class="fas fa-ticket-alt"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-val" id="statPendingTickets">0</span>
-                            <span class="stat-label">Pending Tickets</span>
-                        </div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-icon bg-red"><i class="fas fa-comments"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-val" id="statChatReqs">0</span>
-                            <span class="stat-label">Chat Requests</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. TARGET & BROADCAST -->
-            <div id="tab-broadcast" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-bullhorn"></i> Target & Alerts</h2>
-                
-                <div class="card fade-in">
-                    <div class="card-header">Live Flash Broadcast</div>
-                    <form id="broadcastForm">
-                        <div class="form-group">
-                            <label>Scrolling Marquee Message</label>
-                            <input type="text" id="b_msg" class="form-control" placeholder="Enter alert text..." required>
-                        </div>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Broadcast Message</button>
-                    </form>
-                </div>
-
-                <div class="card fade-in">
-                    <div class="card-header">Monthly Target Setup</div>
-                    <form id="targetForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Target Profit Amount (₹)</label>
-                                <input type="number" id="targetAmount" class="form-control" placeholder="50000" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Reward Bonus</label>
-                                <input type="text" id="targetReward" class="form-control" placeholder="₹5000 Bonus" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Save Target</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- 3. ACCESS CONTROL -->
-            <div id="tab-create" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-users-cog"></i> Users & Roles</h2>
-                
-                <div class="card fade-in">
-                    <div class="card-header">Create New Node</div>
-                    <form id="createUserForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Login PIN / ID</label>
-                                <input type="tel" id="newUserId" class="form-control" placeholder="e.g., 1001" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Account Role</label>
-                                <select id="newUserRole" class="form-control">
-                                    <option value="agent">Agent (Worker)</option>
-                                    <option value="teacher">Teacher (Manager)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Create Account</button>
-                    </form>
-                </div>
-
-                <div class="card fade-in">
-                    <div class="card-header">User Management Directory</div>
-                    <div class="table-responsive">
-                        <table>
-                            <thead><tr><th>USER ID</th><th>ROLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
-                            <tbody id="banManagementTable"><tr><td colspan="4" align="center">Fetching...</td></tr></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. CHAT APPROVALS -->
-            <div id="tab-chat-approvals" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-comments"></i> Support Chat Control</h2>
-                <div class="card fade-in">
-                    <div class="card-header">Pending Authorizations</div>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Approve or revoke Teacher-to-Agent direct messaging.</p>
-                    <div class="table-responsive">
-                        <table>
-                            <thead><tr><th>TICKET ID</th><th>AGENT</th><th>ISSUE</th><th>ACTION</th></tr></thead>
-                            <tbody id="chatApprovalTable">
-                                <tr><td colspan="4" align="center">No active requests.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. UID REGISTRY -->
-            <div id="tab-uids" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-address-book"></i> Team Whitelist</h2>
-                <div class="card fade-in">
-                    <div class="card-header">Add Agent to Team</div>
-                    <form id="addUidForm">
-                        <div class="form-group">
-                            <label>Agent UID</label>
-                            <div style="display:flex; gap:10px;">
-                                <input type="text" id="newAgentUid" class="form-control" placeholder="Enter Exact Member ID" required>
-                                <button type="submit" class="btn btn-success" style="width:auto;"><i class="fas fa-plus"></i> Add</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="card fade-in">
-                    <div class="card-header">Registered Agents List</div>
-                    <div class="table-responsive">
-                        <table>
-                            <thead><tr><th>AGENT UID</th><th>STATUS</th><th>LIFETIME PROFIT</th></tr></thead>
-                            <tbody id="uidTableBody"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. EXCEL IMPORT -->
-            <div id="tab-dataentry" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-file-excel"></i> Data Synchronization</h2>
-                
-                <div class="upload-area fade-in">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                    <h4>Smart Excel Auto-Filter</h4>
-                    <p>Upload the Head Manager's Excel file. The system will automatically scan, clean, and extract ONLY the agents present in your Whitelist.</p>
-                    
-                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                        <button class="btn btn-outline" style="width:auto;" onclick="window.downloadExcelTemplate()"><i class="fas fa-download"></i> Get Template</button>
-                        <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display: none;" onchange="window.handleExcelUpload(event)">
-                        <button class="btn btn-primary" style="width:auto;" onclick="document.getElementById('excelFileInput').click()"><i class="fas fa-file-import"></i> Select & Upload File</button>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <div class="card-header">Manual Single Entry Fallback</div>
-                    <form id="dataEntryForm">
-                        <div class="form-group">
-                            <label>1. Select Agent UID</label>
-                            <select id="c_id" class="form-control" required><option value="">-- Loading --</option></select>
-                        </div>
-                        
-                        <h4 style="font-size:14px; margin: 20px 0 10px; color:var(--header-bg);">Status & Daily Details</h4>
-                        <div class="form-row">
-                            <div class="form-group"><label>DATA STATUS</label><input type="text" id="c_status" class="form-control" placeholder="e.g. POSITIVE"></div>
-                            <div class="form-group"><label>Y-REGISTERED</label><input type="number" id="c_yreg" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>ACTIVE MEMBER</label><input type="number" id="c_activem" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>Y-ACTIVE</label><input type="text" id="c_yactive" class="form-control" placeholder="-"></div>
-                            <div class="form-group"><label>Y-DAILY DEPOSIT</label><input type="number" id="c_ydaily" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>DAILY DEPOSIT</label><input type="number" id="c_ddepo" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>DAILY WITHDRAW</label><input type="number" id="c_dwith" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>DAILY PROFITS</label><input type="number" id="c_dprof" class="form-control" placeholder="0" required></div>
-                        </div>
-
-                        <h4 style="font-size:14px; margin: 20px 0 10px; color:var(--header-bg);">Lifetime & Performance</h4>
-                        <div class="form-row">
-                            <div class="form-group"><label>TOTAL T.O</label><input type="number" id="c_tto" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>OVERALL DEPOSIT</label><input type="number" id="c_odepo" class="form-control" placeholder="0" required></div>
-                            <div class="form-group"><label>OVERALL WITHDRAW</label><input type="number" id="c_owith" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>OVERALL PROFITS</label><input type="number" id="c_oprof" class="form-control" placeholder="0" required></div>
-                            <div class="form-group"><label>AVG RECHARGE</label><input type="number" id="c_avg" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>1ST DEPO</label><input type="number" id="c_1st" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>2ND DEPO</label><input type="number" id="c_2nd" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>3RD DEPO</label><input type="number" id="c_3rd" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>PROFITS w/o MB</label><input type="number" id="c_pwomb" class="form-control" placeholder="0"></div>
-                            <div class="form-group"><label>LOTTERY T.O %</label><input type="number" id="c_lot" class="form-control" placeholder="0"></div>
-                        </div>
-                        <button type="submit" class="btn btn-warning"><i class="fas fa-save"></i> Save Manual Entry</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- 7. LIVE DATABASE -->
-            <div id="tab-livedata" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-table"></i> Live Global Database</h2>
-                <div class="card fade-in" style="padding: 15px;">
-                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
-                        <input type="text" id="searchInput" class="form-control" style="max-width: 300px;" placeholder="Search UID..." onkeyup="window.searchTable()">
-                        <div style="display:flex; gap:10px;">
-                            <button class="btn btn-outline" style="width:auto;" onclick="window.exportToCSV('Admin_Report.csv')"><i class="fas fa-file-csv"></i> CSV</button>
-                            <button class="btn btn-outline" style="width:auto;" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
-                        </div>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table id="dataTable">
-                            <thead>
-                                <tr>
-                                    <th class="no-export">ACTIONS</th>
-                                    <th>UID</th>
-                                    <th>STATUS</th><th>Y-REG</th><th>ACTIVE M</th><th>Y-ACTIVE</th>
-                                    <th>Y-DAILY DEP</th><th>DAILY DEP</th><th>DAILY WITH</th><th>DAILY PROF</th>
-                                    <th>TOTAL T.O</th><th>O-DEPOSIT</th><th>O-WITHDRAW</th><th>O-PROFIT</th><th>AVG RCHG</th>
-                                    <th>1ST DEP</th><th>2ND DEP</th><th>3RD DEP</th><th>PROF w/o MB</th><th>LOTTERY %</th>
-                                </tr>
-                            </thead>
-                            <tbody id="realTimeTableBody">
-                                <tr><td colspan="20" align="center">Fetching Database...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 8. SETTINGS / RESET -->
-            <div id="tab-settings" class="app-tab hidden">
-                <h2 class="page-title"><i class="fas fa-cogs"></i> System Settings</h2>
-                <div class="card fade-in" style="border: 1px solid var(--accent-red);">
-                    <div class="card-header" style="color: var(--accent-red);">Danger Zone: Hard System Wipe</div>
-                    <p style="font-size: 14px; color: #555; margin-bottom: 20px;"><b>WARNING:</b> This will completely erase ALL Agent Data, Lifetime Profits, and completely clear the UID Whitelist Registry. Everything will be reset to zero.</p>
-                    <button class="btn btn-primary" style="background: var(--accent-red);" onclick="window.triggerMonthlyReset()"><i class="fas fa-trash-alt"></i> Execute Hard Reset</button>
-                </div>
-            </div>
-
         </div>
-    </div>
+        <div class="top-right">
+            <button class="icon-circle" onclick="window.switchTab('tab-chats')" title="Tickets"><i class="far fa-bell"></i></button>
+            <button class="icon-circle" id="logoutBtn" title="Logout" style="color:var(--red);"><i class="fas fa-power-off"></i></button>
+        </div>
+    </header>
 
-    <!-- Firebase SDK & Logic -->
+    <main class="container">
+
+        <!-- 1. OVERVIEW DASHBOARD -->
+        <section id="tab-home" class="app-tab">
+            <div class="overview-head">
+                <h1>Overview</h1>
+                <div class="overview-date" id="todayDateDisplay">Daily snapshot</div>
+                <div class="live-pill" onclick="window.switchTab('tab-data')">
+                    <span class="live-dot"></span> Live updates <i class="fas fa-chevron-right" style="font-size:10px; color:var(--muted);"></i>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Active members</span><div class="stat-icon"><i class="fas fa-users"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_active">0</span><span class="trend up">↗ Team</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Daily deposits</span><div class="stat-icon"><i class="fas fa-arrow-down"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_ddepo">₹0</span><span class="trend up">↗ Today</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Daily withdrawal</span><div class="stat-icon"><i class="fas fa-wallet"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_dwith">₹0</span><span class="trend down">↘ Out</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Daily profit</span><div class="stat-icon"><i class="fas fa-chart-line"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_dprof">₹0</span><span class="trend up" id="s_dprof_t">↗ Net</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Total final salary</span><div class="stat-icon"><i class="fas fa-coins"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_sal">₹0</span><span class="trend up">↗ Payout</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Overall deposits</span><div class="stat-icon"><i class="fas fa-piggy-bank"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_odepo">₹0</span><span class="trend up">↗ Total</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Overall profits</span><div class="stat-icon"><i class="fas fa-trophy"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_oprof">₹0</span><span class="trend up">↗ Lifetime</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Team balance</span><div class="stat-icon"><i class="fas fa-university"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_tbal">₹0</span><span class="trend up">● Pool</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Synced agents</span><div class="stat-icon"><i class="fas fa-user-check"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_agents">0</span><span class="trend up">● Live</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Pending tickets</span><div class="stat-icon"><i class="fas fa-headset"></i></div></div>
+                    <div class="stat-bottom"><span class="stat-val" id="s_tickets">0</span><span class="trend down">● Queue</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SMART EXCEL SYNC -->
+        <section id="tab-import" class="app-tab hidden">
+            <div class="upload-box">
+                <i class="fas fa-file-excel" style="font-size:34px; color:var(--forest); margin-bottom:10px;"></i>
+                <h3 style="font-size:16px; margin-bottom:6px;">22-Column Smart Excel Auto-Filter</h3>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Head Manager ki sheet upload karo. Sirf tumhare Whitelist agents ka data extract aur sync hoga.</p>
+                <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none;" onchange="window.handleExcelUpload(event)">
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn btn-primary" style="width:auto;" onclick="document.getElementById('excelFileInput').click()"><i class="fas fa-upload"></i> Upload Excel</button>
+                    <button class="btn btn-soft" style="width:auto;" onclick="window.downloadExcelTemplate()"><i class="fas fa-download"></i> Template</button>
+                </div>
+                <div id="syncSummaryBox" class="sync-summary hidden"></div>
+            </div>
+        </section>
+
+        <!-- 3. LIVE 22-COL DATABASE -->
+        <section id="tab-data" class="app-tab hidden">
+            <div class="card" style="padding:16px;">
+                <div class="card-title">
+                    <span>Live 22-Column Database</span>
+                    <button class="btn btn-soft btn-sm" onclick="window.exportToCSV('TEAM_RJ26_Report.csv')"><i class="fas fa-download"></i> CSV</button>
+                </div>
+                <input type="text" id="searchInput" class="input" placeholder="Search Member ID..." onkeyup="window.searchTable()" style="margin-bottom:12px;">
+                <div class="table-wrap">
+                    <table id="dataTable" style="min-width: 2400px;">
+                        <thead>
+                            <tr>
+                                <th>Actions</th><th>Member ID</th><th>Data Status</th><th>Final Salary</th><th>Daily Salary</th><th>Rely</th>
+                                <th>Daily Profit</th><th>Daily Depo</th><th>Daily With</th><th>Y-Daily Depo</th>
+                                <th>Overall Profit</th><th>Overall Depo</th><th>Overall With</th><th>Team Balance</th>
+                                <th>Register</th><th>1st Depo</th><th>2nd Depo</th><th>3rd Depo</th>
+                                <th>Active M</th><th>Y-Active M</th><th>Total T.O</th><th>Avg Rechg</th><th>Lottery T.O</th>
+                            </tr>
+                        </thead>
+                        <tbody id="realTimeTableBody"><tr><td colspan="23" style="text-align:center; padding:30px;">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TEAM & USERS -->
+        <section id="tab-team" class="app-tab hidden">
+            <div class="card">
+                <div class="card-title"><span>Create Agent / Teacher (Auto-Whitelist)</span></div>
+                <form id="createUserForm">
+                    <div class="form-grid">
+                        <div class="field"><label>Member ID / PIN</label><input type="text" id="newUserId" class="input" placeholder="e.g. 282462" required></div>
+                        <div class="field"><label>Role</label><select id="newUserRole" class="input"><option value="agent">Agent (Auto Whitelist)</option><option value="teacher">Teacher (Support)</option></select></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create & Whitelist</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Bulk Whitelist Add</span></div>
+                <textarea id="bulkUidsInput" class="input" rows="3" placeholder="Paste multiple UIDs separated by comma or new line..."></textarea>
+                <button class="btn btn-soft" style="margin-top:10px;" onclick="window.addBulkUids()"><i class="fas fa-layer-group"></i> Add All to Team</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Team Roster</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Member ID</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="banManagementTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BROADCAST & TARGETS -->
+        <section id="tab-controls" class="app-tab hidden">
+            <div class="card">
+                <div class="card-title"><span>Flash Broadcast Ticker</span></div>
+                <form id="broadcastForm" style="display:flex; gap:10px;">
+                    <input type="text" id="b_msg" class="input" placeholder="Announcement for TEAM RJ26..." required>
+                    <button type="submit" class="btn btn-primary btn-sm" style="padding:0 18px;">Send</button>
+                </form>
+            </div>
+            <div class="card">
+                <div class="card-title"><span>Monthly Target Setup</span></div>
+                <form id="targetForm" class="form-grid">
+                    <input type="number" id="targetAmount" class="input" placeholder="Target Profit (₹)" required>
+                    <input type="text" id="targetReward" class="input" placeholder="Reward (e.g. ₹5000)" required>
+                    <button type="submit" class="btn btn-primary" style="grid-column:1/-1;">Save Target</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. SUPPORT CHAT APPROVALS -->
+        <section id="tab-chats" class="app-tab hidden">
+            <div class="card">
+                <div class="card-title"><span>Support Chat Approvals</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Ticket</th><th>Agent</th><th>Issue</th><th>Action</th></tr></thead>
+                        <tbody id="chatApprovalTable"><tr><td colspan="4" style="text-align:center;">No pending tickets.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. HARD WIPE -->
+        <section id="tab-wipe" class="app-tab hidden">
+            <div class="card" style="border-color:#fecaca; background:#fff5f5;">
+                <div class="card-title" style="color:var(--red);"><span>Hard System Wipe</span></div>
+                <p style="font-size:13px; color:#7f1d1d; margin-bottom:14px;">Saara Agent Data aur UID Whitelist poori tarah delete ho jayega.</p>
+                <button class="btn btn-danger" onclick="window.triggerMonthlyReset()">Execute Hard Wipe</button>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-home"><i class="fas fa-th-large"></i><span>Overview</span></button>
+        <button class="nav-btn" data-target="tab-import"><i class="fas fa-file-excel"></i><span>Import</span></button>
+        <button class="nav-btn" data-target="tab-data"><i class="fas fa-table"></i><span>Database</span></button>
+        <button class="nav-btn" data-target="tab-team"><i class="fas fa-users"></i><span>Team</span></button>
+    </nav>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -452,422 +354,318 @@
         };
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-
-        const sessionPin = localStorage.getItem('activeSessionPin');
-        const loader = document.getElementById('vipLoader');
-        const mainApp = document.getElementById('mainApp');
         const BASE_URL = "https://adarshrajput1078.github.io/Devagent/";
+        const sessionPin = localStorage.getItem('activeSessionPin');
 
-        window.showToast = function(msg, type="success") {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.background = type === 'error' ? '#ef4444' : '#333';
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
+        // Dynamic date & greeting
+        const now = new Date();
+        document.getElementById('todayDateDisplay').innerText = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · Daily snapshot';
 
-        if(sessionPin) {
-            get(ref(db, 'users/' + sessionPin)).then((snapshot) => {
-                if(snapshot.exists() && snapshot.val().role === 'head') {
-                    setTimeout(() => { loader.style.display = 'none'; }, 500);
-                    initHeadData(); 
-                } else {
-                    localStorage.removeItem('activeSessionPin');
-                    window.location.replace(BASE_URL + 'index.html');
-                }
-            }).catch(() => { window.location.replace(BASE_URL + 'index.html'); });
-        } else { window.location.replace(BASE_URL + 'index.html'); }
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('activeSessionPin');
-            window.location.replace(BASE_URL + 'index.html');
-        });
-
-        // Sidebar logic
-        const toggleMenu = () => {
-            document.getElementById('sideDrawer').classList.toggle('active');
-            document.getElementById('drawerOverlay').classList.toggle('active');
+        window.showToast = (msg, err = false) => {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.background = err ? '#dc2626' : '#0e2a1c';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
         };
-        document.getElementById('menuBtn').addEventListener('click', toggleMenu);
-        document.getElementById('drawerOverlay').addEventListener('click', toggleMenu);
 
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', (e) => {
-                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-                e.currentTarget.classList.add('active');
-                document.querySelectorAll('.app-tab').forEach(t => { t.classList.add('hidden'); t.classList.remove('fade-in'); });
-                const target = document.getElementById(e.currentTarget.dataset.target);
-                target.classList.remove('hidden');
-                void target.offsetWidth; target.classList.add('fade-in');
-                if(window.innerWidth < 1024) toggleMenu();
-            });
-        });
+        const toggleSide = () => {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        };
+        document.getElementById('menuBtn').addEventListener('click', toggleSide);
+        document.getElementById('overlay').addEventListener('click', toggleSide);
+
+        window.switchTab = (targetId) => {
+            document.querySelectorAll('.app-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(targetId).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn, .side-nav').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            window.scrollTo(0, 0);
+        };
+        document.querySelectorAll('.nav-btn, .side-nav').forEach(b => b.addEventListener('click', () => window.switchTab(b.dataset.target)));
+
+        const doLogout = () => { localStorage.removeItem('activeSessionPin'); window.location.replace(BASE_URL + 'index.html'); };
+        document.getElementById('logoutBtn').addEventListener('click', doLogout);
+        document.getElementById('logoutBtnSide').addEventListener('click', doLogout);
+
+        if (sessionPin) {
+            get(ref(db, 'users/' + sessionPin)).then(snap => {
+                if (snap.exists() && snap.val().role === 'head') {
+                    document.getElementById('vipLoader').style.display = 'none';
+                    initHeadData();
+                } else doLogout();
+            }).catch(doLogout);
+        }
 
         function initHeadData() {
-            // FLASH BROADCAST
-            document.getElementById('broadcastForm').addEventListener('submit', async (e) => {
+            document.getElementById('broadcastForm').addEventListener('submit', async e => {
                 e.preventDefault();
-                await set(ref(db, 'system_config/marquee'), document.getElementById('b_msg').value);
-                showToast("Broadcast Updated!");
-                e.target.reset();
-            });
-            onValue(ref(db, 'system_config/marquee'), (snapshot) => {
-                if(snapshot.exists()) document.getElementById('flashMessageDisplay').innerText = snapshot.val();
+                await set(ref(db, 'system_config/marquee'), document.getElementById('b_msg').value.trim());
+                showToast("Broadcast Updated!"); e.target.reset();
             });
 
-            // TARGETS
-            document.getElementById('targetForm').addEventListener('submit', async (e) => {
+            document.getElementById('targetForm').addEventListener('submit', async e => {
                 e.preventDefault();
                 await set(ref(db, 'system_targets'), { amount: document.getElementById('targetAmount').value, reward: document.getElementById('targetReward').value });
-                showToast("Target Deployed!");
-                e.target.reset();
+                showToast("Target Saved!"); e.target.reset();
             });
 
-            // ACCESS CONTROL
-            document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+            document.getElementById('createUserForm').addEventListener('submit', async e => {
                 e.preventDefault();
-                const id = document.getElementById('newUserId').value.trim();
+                const id = document.getElementById('newUserId').value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
                 const role = document.getElementById('newUserRole').value;
-                await set(ref(db, 'users/' + id), { role: role, status: "active" });
-                showToast(`${role.toUpperCase()} Generated!`);
-                e.target.reset();
+                await set(ref(db, 'users/' + id), { role, status: 'active' });
+                if (role === 'agent') await set(ref(db, 'registered_uids/' + id), { data_status: 'pending', lifetime_profit: 0 });
+                showToast(`${id} Added!`); e.target.reset();
             });
 
-            onValue(ref(db, 'users'), (snapshot) => {
-                const tbody = document.getElementById('banManagementTable');
-                tbody.innerHTML = '';
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const id = child.key, d = child.val();
-                        if(d.role !== 'head') {
-                            const btnClass = d.status === 'active' ? 'bg-red' : 'bg-blue';
-                            const btnIcon = d.status === 'active' ? 'fa-ban' : 'fa-check';
-                            const newStatus = d.status === 'active' ? 'banned' : 'active';
-                            tbody.innerHTML += `<tr><td><b>${id}</b></td><td style="text-transform:uppercase;">${d.role}</td><td><span class="badge ${d.status === 'active' ? 'badge-success' : 'badge-danger'}">${d.status}</span></td><td><button class="action-icon ${btnClass}" onclick="window.toggleBan('${id}', '${newStatus}')"><i class="fas ${btnIcon}"></i></button><button class="action-icon bg-red" onclick="window.deleteUser('${id}')"><i class="fas fa-trash"></i></button></td></tr>`;
-                        }
-                    });
-                }
-            });
-
-            // CHAT APPROVALS
-            onValue(ref(db, 'tickets'), (snapshot) => {
-                const tbody = document.getElementById('chatApprovalTable');
-                tbody.innerHTML = '';
-                let pendingCount = 0; let chatReqsCount = 0;
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const id = child.key; const t = child.val();
-                        if (['Pending', 'Checking', 'Processing'].includes(t.status || 'Pending')) {
-                            pendingCount++;
-                            if(!t.chat_approved) chatReqsCount++;
-                            const btnHtml = t.chat_approved ? `<button class="btn btn-outline" style="padding: 6px 12px; font-size:11px;" onclick="window.toggleChatApproval('${id}', false)"><i class="fas fa-lock"></i> Revoke</button>` : `<button class="btn btn-primary" style="padding: 6px 12px; font-size:11px;" onclick="window.toggleChatApproval('${id}', true)"><i class="fas fa-unlock"></i> Authorize</button>`;
-                            tbody.innerHTML += `<tr><td><b>#${id.substring(1, 7).toUpperCase()}</b></td><td>${t.agent_pin || 'N/A'}</td><td><span style="color:var(--accent-red);">${t.uid}</span><br><span style="font-size:11px; color:#888;">${t.type}</span></td><td>${btnHtml}</td></tr>`;
-                        }
-                    });
-                }
-                if(pendingCount === 0) tbody.innerHTML = '<tr><td colspan="4" align="center">No pending tickets.</td></tr>';
-                document.getElementById('statPendingTickets').innerText = pendingCount;
-                document.getElementById('statChatReqs').innerText = chatReqsCount;
-            });
-
-            // UID REGISTRY
-            document.getElementById('addUidForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const rawUid = document.getElementById('newAgentUid').value;
-                const uid = String(rawUid).replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); 
-                await set(ref(db, `registered_uids/${uid}`), { data_status: "pending", lifetime_profit: 0 });
-                showToast(`UID Added!`);
-                e.target.reset();
-            });
-
-            onValue(ref(db, 'registered_uids'), (snapshot) => {
-                const tbody = document.getElementById('uidTableBody');
-                const dropdown = document.getElementById('c_id');
-                tbody.innerHTML = ''; dropdown.innerHTML = '<option value="">-- SELECT TARGET UID --</option>';
-                if(snapshot.exists()) {
-                    snapshot.forEach(child => {
-                        const data = child.val();
-                        tbody.innerHTML += `<tr><td><b>${child.key}</b></td><td><span class="badge ${data.data_status==='filled'?'badge-success':'badge-danger'}">${data.data_status}</span></td><td style="color:var(--accent-green); font-weight:bold;">₹ ${data.lifetime_profit||0}</td></tr>`;
-                        dropdown.innerHTML += `<option value="${child.key}">${child.key}</option>`;
-                    });
-                }
-            });
-
-            // LIVE DB
-            onValue(ref(db, 'agent_data'), (snapshot) => {
-                const tbody = document.getElementById('realTimeTableBody');
-                tbody.innerHTML = '';
-                let totalRecords = 0; let globalDailyPL = 0;
-
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const id = child.key, d = child.val();
-                        totalRecords++;
-                        globalDailyPL += parseFloat(d.d_prof || 0);
-                        
-                        let badgeClass = 'badge-success';
-                        if(String(d.status).toUpperCase().includes('NEGATIVE') || String(d.status).toUpperCase().includes('DROP')) { badgeClass = 'badge-danger'; }
-
-                        tbody.innerHTML += `
-                            <tr>
-                                <td class="no-export" style="position: sticky; left: 0; background: #fff; border-right: 1px solid #e5e7eb;">
-                                    <button class="action-icon ${d.pinned ? 'bg-blue' : 'bg-red'}" style="background: ${d.pinned ? 'var(--accent-yellow)' : '#d1d5db'}" onclick="window.togglePin('${id}', ${!d.pinned})"><i class="fas fa-thumbtack"></i></button>
-                                    <button class="action-icon bg-red" onclick="window.deleteAgentData('${id}')"><i class="fas fa-trash"></i></button>
+            onValue(ref(db, 'users'), snap => {
+                const tb = document.getElementById('banManagementTable');
+                tb.innerHTML = '';
+                if (snap.exists()) {
+                    snap.forEach(c => {
+                        const id = c.key, d = c.val();
+                        if (d.role !== 'head') {
+                            const nextSt = d.status === 'active' ? 'banned' : 'active';
+                            tb.innerHTML += `<tr>
+                                <td class="mono"><b>${id}</b></td>
+                                <td class="mono" style="text-transform:uppercase; font-size:11px;">${d.role}</td>
+                                <td><span class="badge ${d.status==='active'?'b-green':'b-red'}">${d.status}</span></td>
+                                <td>
+                                    <button class="btn btn-soft btn-sm" onclick="window.toggleBan('${id}','${nextSt}')">${d.status==='active'?'Ban':'Unban'}</button>
+                                    <button class="btn btn-danger btn-sm" onclick="window.deleteUser('${id}')"><i class="fas fa-trash"></i></button>
                                 </td>
-                                <td style="font-weight: bold;">${id}</td>
-                                <td><span class="badge ${badgeClass}">${d.status}</span></td>
-                                <td>${d.y_reg}</td><td>${d.active_m}</td><td>${d.y_active}</td>
-                                <td>${d.y_daily}</td><td>${d.d_depo}</td><td>${d.d_with}</td>
-                                <td style="color:${parseFloat(d.d_prof)<0?'var(--accent-red)':'var(--accent-green)'}; font-weight:bold;">₹ ${d.d_prof}</td>
-                                <td>${d.t_to}</td><td>₹ ${d.o_depo}</td><td>₹ ${d.o_with}</td><td>₹ ${d.o_prof}</td><td>₹ ${d.avg}</td>
-                                <td>${d.depo_1}</td><td>${d.depo_2}</td><td>${d.depo_3}</td><td>₹ ${d.p_womb}</td><td>${d.lot_per}%</td>
-                            </tr>
-                        `;
+                            </tr>`;
+                        }
                     });
-                } else { tbody.innerHTML = '<tr><td colspan="20" align="center">Database Empty.</td></tr>'; }
+                }
+            });
 
-                document.getElementById('statTotalAgents').innerText = totalRecords;
-                document.getElementById('statGlobalPL').innerText = `₹ ${globalDailyPL.toFixed(2)}`;
+            onValue(ref(db, 'tickets'), snap => {
+                const tb = document.getElementById('chatApprovalTable');
+                tb.innerHTML = '';
+                let pending = 0;
+                if (snap.exists()) {
+                    snap.forEach(c => {
+                        const id = c.key, t = c.val();
+                        if (['Pending', 'Checking', 'Processing'].includes(t.status || 'Pending')) {
+                            pending++;
+                            tb.innerHTML += `<tr>
+                                <td class="mono"><b>#${id.substring(1,6).toUpperCase()}</b></td>
+                                <td class="mono">${t.agent_pin || '-'}</td>
+                                <td>${t.type} (${t.uid})</td>
+                                <td><button class="btn ${t.chat_approved?'btn-soft':'btn-primary'} btn-sm" onclick="window.toggleChatApproval('${id}',${!t.chat_approved})">${t.chat_approved?'Revoke':'Approve'}</button></td>
+                            </tr>`;
+                        }
+                    });
+                }
+                if (!pending) tb.innerHTML = '<tr><td colspan="4" style="text-align:center;">No pending tickets.</td></tr>';
+                document.getElementById('s_tickets').innerText = pending;
+            });
+
+            onValue(ref(db, 'agent_data'), snap => {
+                const tb = document.getElementById('realTimeTableBody');
+                tb.innerHTML = '';
+                let count = 0, act = 0, dDep = 0, dWith = 0, dProf = 0, oDep = 0, oProf = 0, tBal = 0, fSal = 0;
+                if (snap.exists()) {
+                    snap.forEach(c => {
+                        const id = c.key, d = c.val();
+                        count++;
+                        act += Number(d.active_m || 0);
+                        dDep += Number(d.d_depo || 0);
+                        dWith += Number(d.d_with || 0);
+                        dProf += Number(d.d_prof || 0);
+                        oDep += Number(d.o_depo || 0);
+                        oProf += Number(d.o_prof || 0);
+                        tBal += Number(d.team_balance || 0);
+                        fSal += Number(d.final_salary || 0);
+
+                        const isNeg = String(d.status).toUpperCase().includes('DROP') || String(d.status).toUpperCase().includes('NEG');
+                        tb.innerHTML += `<tr>
+                            <td>
+                                <button class="btn btn-soft btn-sm" onclick="window.togglePin('${id}',${!d.pinned})"><i class="fas fa-thumbtack" style="color:${d.pinned?'#b45309':'#9ca3af'}"></i></button>
+                                <button class="btn btn-danger btn-sm" onclick="window.deleteAgentData('${id}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                            <td class="mono"><b>${id}</b></td>
+                            <td><span class="badge ${isNeg?'b-red':'b-green'}">${d.status || '-'}</span></td>
+                            <td class="mono" style="font-weight:700; color:var(--forest);">₹${d.final_salary ?? 0}</td>
+                            <td class="mono">₹${d.daily_salary ?? 0}</td>
+                            <td><span class="badge b-amber">${d.rely || '-'}</span></td>
+                            <td class="mono" style="font-weight:700; color:${Number(d.d_prof)<0?'var(--red)':'var(--green)'};">₹${d.d_prof ?? 0}</td>
+                            <td class="mono">₹${d.d_depo ?? 0}</td><td class="mono">₹${d.d_with ?? 0}</td><td class="mono">₹${d.y_daily ?? 0}</td>
+                            <td class="mono">₹${d.o_prof ?? 0}</td><td class="mono">₹${d.o_depo ?? 0}</td><td class="mono">₹${d.o_with ?? 0}</td>
+                            <td class="mono" style="font-weight:700;">₹${d.team_balance ?? 0}</td>
+                            <td class="mono">${d.y_reg ?? 0}</td><td class="mono">${d.depo_1 ?? 0}</td><td class="mono">${d.depo_2 ?? 0}</td><td class="mono">${d.depo_3 ?? 0}</td>
+                            <td class="mono">${d.active_m ?? 0}</td><td class="mono">${d.y_active ?? 0}</td><td class="mono">${d.t_to ?? 0}</td>
+                            <td class="mono">${d.avg ?? 0}</td><td class="mono">${d.lot_per ?? 0}%</td>
+                        </tr>`;
+                    });
+                } else {
+                    tb.innerHTML = '<tr><td colspan="23" style="text-align:center; padding:30px;">No data synced yet.</td></tr>';
+                }
+                const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+                document.getElementById('s_agents').innerText = count;
+                document.getElementById('s_active').innerText = act.toLocaleString('en-IN');
+                document.getElementById('s_ddepo').innerText = fmt(dDep);
+                document.getElementById('s_dwith').innerText = fmt(dWith);
+                document.getElementById('s_dprof').innerText = fmt(dProf);
+                document.getElementById('s_dprof_t').className = dProf < 0 ? 'trend down' : 'trend up';
+                document.getElementById('s_sal').innerText = fmt(fSal);
+                document.getElementById('s_odepo').innerText = fmt(oDep);
+                document.getElementById('s_oprof').innerText = fmt(oProf);
+                document.getElementById('s_tbal').innerText = fmt(tBal);
             });
         }
 
-        // ================= SUPER ULTRA-FUZZY EXCEL UPLOAD =================
-        window.downloadExcelTemplate = function() {
-            const headers = ["MEMBER ID", "DATA STATUS", "Y-REGISTERED", "ACTIVE MEMBER", "Y-ACTIVE", "Y-DAILY DEPOSIT", "DAILY DEPOSIT", "DAILY WITHDRAWAL", "DAILY PROFITS", "TOTAL TO", "OVERALL DEPOSIT", "OVERALL WITHDRAW", "OVERALL PROFITS", "AVERAGE RECHARGE 800% MIN.", "1ST DEPO", "2ND DEPO", "3RD DEPO", "PROFITS w/o MB", "LOTTERY T.O %"];
-            const ws = XLSX.utils.aoa_to_sheet([headers]);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Agent_Data");
-            XLSX.writeFile(wb, "Agent_Data_Template.xlsx");
-            showToast("Template Downloaded!");
+        window.addBulkUids = async () => {
+            const raw = document.getElementById('bulkUidsInput').value.trim();
+            if (!raw) return showToast("Enter UIDs first", true);
+            const list = raw.split(/[\s,]+/).map(x => x.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()).filter(Boolean);
+            for (const uid of list) {
+                await set(ref(db, 'users/' + uid), { role: 'agent', status: 'active' });
+                await set(ref(db, 'registered_uids/' + uid), { data_status: 'pending', lifetime_profit: 0 });
+            }
+            document.getElementById('bulkUidsInput').value = '';
+            showToast(`Added ${list.length} Agents!`);
         };
 
-        window.handleExcelUpload = async function(event) {
+        window.downloadExcelTemplate = () => {
+            const headers = ['MEMBER ID', 'REGISTER', '1ST DEPOSIT', '2ND DEPOSIT', '3RD DEPOSIT', 'Y ACTIVE MEMBER', 'ACTIVE MEMBER', 'TOTAL T.O', 'AVERAGE RECHARGE: 800% MIN.', 'Y DAILY DEPOSIT', 'DAILY DEPOSIT', 'DAILY WITHDRAWAL', 'DAILY PROFIT', 'OVERALL DEPOSIT', 'OVERALL WITHDRAW', 'TEAM BALANCE', 'OVERALL PROFITS', 'DATA STATUS', 'LOTTERY T.O: 3% MIN.', 'DAILY SALARY', 'FINAL SALARY', 'RELY'];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers]), "Sheet1");
+            XLSX.writeFile(wb, "TEAM_RJ26_Template.xlsx");
+        };
+
+        window.handleExcelUpload = async (event) => {
             const file = event.target.files[0];
             if (!file) return;
+            showToast("Scanning Excel...");
 
-            showToast("Scanning File...");
-
-            let myTeamUIDs = [];
-            try {
-                const uidsSnap = await get(ref(db, 'registered_uids'));
-                if(uidsSnap.exists()) {
-                    uidsSnap.forEach(child => {
-                        let cleanMyUid = String(child.key).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-                        myTeamUIDs.push(cleanMyUid);
-                    });
-                }
-            } catch(e) {
-                showToast("Error fetching team list.", "error");
-                return;
-            }
-
-            if(myTeamUIDs.length === 0) {
-                showToast("Registry is empty!", "error");
-                document.getElementById('excelFileInput').value = '';
-                return;
-            }
+            const uidsSnap = await get(ref(db, 'registered_uids'));
+            const myTeamUIDs = [];
+            if (uidsSnap.exists()) uidsSnap.forEach(c => myTeamUIDs.push(String(c.key).replace(/[^a-zA-Z0-9]/g, '').toUpperCase()));
+            if (!myTeamUIDs.length) { event.target.value = ''; return showToast("Whitelist empty! Add agents in Team tab.", true); }
 
             const reader = new FileReader();
-            reader.onload = async function(e) {
+            reader.onload = async (e) => {
                 try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, {type: 'array'});
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const rawData = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
-                    
-                    if(rawData.length === 0) { showToast("File empty!", "error"); return; }
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const rawData = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
 
-                    let headerRowIndex = -1;
-                    let excelHeaders = [];
-                    
-                    // 🔥 FIND HEADER ROW (REMOVES ALL KINDS OF LINE BREAKS AND SPACES)
-                    for(let i=0; i < Math.min(rawData.length, 15); i++) {
-                        let rowVals = rawData[i].map(v => String(v).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase());
-                        
-                        let hasIdColumn = rowVals.some(val => val.includes('MEMBER ID') || val === 'MEMBER' || val === 'UID' || val === 'AGENT ID' || val === 'ID');
+                    let headerRowIdx = -1, cleanHeaders = [];
+                    for (let i = 0; i < Math.min(rawData.length, 15); i++) {
+                        const rowClean = rawData[i].map(v => String(v).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase());
+                        if (rowClean.some(h => h.includes('MEMBER ID') || h === 'UID' || h === 'ID')) {
+                            headerRowIdx = i; cleanHeaders = rowClean; break;
+                        }
+                    }
+                    if (headerRowIdx === -1) return showToast("MEMBER ID column not found!", true);
 
-                        if(hasIdColumn) {
-                            headerRowIndex = i;
-                            excelHeaders = rowVals;
-                            break;
+                    const colIdx = (exactList, kwList = []) => {
+                        for (const ex of exactList) { const idx = cleanHeaders.indexOf(ex); if (idx !== -1) return idx; }
+                        for (const kw of kwList) { const idx = cleanHeaders.findIndex(h => h.includes(kw)); if (idx !== -1) return idx; }
+                        return -1;
+                    };
+
+                    const idxMap = {
+                        uid: colIdx(['MEMBER ID', 'UID', 'AGENT ID'], ['MEMBER ID', 'UID']),
+                        reg: colIdx(['REGISTER', 'Y-REGISTERED'], ['REGISTER']),
+                        d1: colIdx(['1ST DEPOSIT', '1ST DEPO'], ['1ST']),
+                        d2: colIdx(['2ND DEPOSIT', '2ND DEPO'], ['2ND']),
+                        d3: colIdx(['3RD DEPOSIT', '3RD DEPO'], ['3RD']),
+                        y_act: colIdx(['Y ACTIVE MEMBER', 'Y-ACTIVE'], ['Y ACTIVE', 'Y-ACTIVE']),
+                        act: colIdx(['ACTIVE MEMBER'], ['ACTIVE MEMBER']),
+                        tto: colIdx(['TOTAL T.O', 'TOTAL TO'], ['TOTAL T.O', 'TOTAL TO']),
+                        avg: colIdx(['AVERAGE RECHARGE: 800% MIN.', 'AVERAGE RECHARGE 800% MIN.'], ['800%', 'AVERAGE RECHARGE']),
+                        y_dep: colIdx(['Y DAILY DEPOSIT', 'Y-DAILY DEPOSIT'], ['Y DAILY', 'Y-DAILY']),
+                        d_dep: colIdx(['DAILY DEPOSIT'], ['DAILY DEPOSIT']),
+                        d_with: colIdx(['DAILY WITHDRAWAL', 'DAILY WITHDRAW'], ['DAILY WITHDRAW']),
+                        d_prof: colIdx(['DAILY PROFIT', 'DAILY PROFITS'], ['DAILY PROFIT']),
+                        o_dep: colIdx(['OVERALL DEPOSIT'], ['OVERALL DEPOSIT']),
+                        o_with: colIdx(['OVERALL WITHDRAW', 'OVERALL WITHDRAWAL'], ['OVERALL WITHDRAW']),
+                        t_bal: colIdx(['TEAM BALANCE'], ['TEAM BALANCE']),
+                        o_prof: colIdx(['OVERALL PROFITS', 'OVERALL PROFIT'], ['OVERALL PROFIT']),
+                        status: colIdx(['DATA STATUS', 'STATUS'], ['DATA STATUS']),
+                        lot: colIdx(['LOTTERY T.O: 3% MIN.', 'LOTTERY T.O %'], ['LOTTERY']),
+                        d_sal: colIdx(['DAILY SALARY'], ['DAILY SALARY']),
+                        f_sal: colIdx(['FINAL SALARY'], ['FINAL SALARY']),
+                        rely: colIdx(['RELY'], ['RELY'])
+                    };
+
+                    const getNum = (row, idx) => {
+                        if (idx === -1) return 0;
+                        const v = String(row[idx] ?? '').replace(/,/g, '').trim();
+                        return v === '' || isNaN(parseFloat(v)) ? 0 : parseFloat(v);
+                    };
+                    const getStr = (row, idx, def = '-') => {
+                        if (idx === -1) return def;
+                        const v = String(row[idx] ?? '').trim();
+                        return v ? v : def;
+                    };
+
+                    const syncedIds = [];
+                    for (let i = headerRowIdx + 1; i < rawData.length; i++) {
+                        const row = rawData[i];
+                        if (!row[idxMap.uid]) continue;
+                        const uid = String(row[idxMap.uid]).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                        if (myTeamUIDs.includes(uid)) {
+                            await set(ref(db, 'agent_data/' + uid), {
+                                y_reg: getNum(row, idxMap.reg), depo_1: getNum(row, idxMap.d1),
+                                depo_2: getNum(row, idxMap.d2), depo_3: getNum(row, idxMap.d3),
+                                y_active: getStr(row, idxMap.y_act, '0'), active_m: getNum(row, idxMap.act),
+                                t_to: getNum(row, idxMap.tto), avg: getNum(row, idxMap.avg),
+                                y_daily: getNum(row, idxMap.y_dep), d_depo: getNum(row, idxMap.d_dep),
+                                d_with: getNum(row, idxMap.d_with), d_prof: getNum(row, idxMap.d_prof),
+                                o_depo: getNum(row, idxMap.o_dep), o_with: getNum(row, idxMap.o_with),
+                                team_balance: getNum(row, idxMap.t_bal), o_prof: getNum(row, idxMap.o_prof),
+                                status: getStr(row, idxMap.status, 'NORMAL'), lot_per: getNum(row, idxMap.lot),
+                                daily_salary: getNum(row, idxMap.d_sal), final_salary: getNum(row, idxMap.f_sal),
+                                rely: getStr(row, idxMap.rely, 'None'), pinned: false
+                            });
+                            await update(ref(db, 'registered_uids/' + uid), { data_status: 'filled' });
+                            syncedIds.push(uid);
                         }
                     }
 
-                    if(headerRowIndex === -1) { 
-                        showToast("Error: No 'MEMBER ID' column found in file!", "error"); 
-                        return; 
-                    }
-
-                    let normHeaders = {};
-                    excelHeaders.forEach((cleanH, index) => {
-                        if(cleanH) normHeaders[cleanH] = index; 
-                    });
-
-                    let uidIndex = undefined;
-                    for(let h of Object.keys(normHeaders)) {
-                        if(h.includes('MEMBER ID') || h === 'MEMBER' || h === 'UID' || h === 'AGENT ID' || h === 'ID') {
-                            uidIndex = normHeaders[h];
-                            break;
-                        }
-                    }
-
-                    if (uidIndex === undefined) { 
-                        showToast("Error: UID column not mapped properly!", "error"); 
-                        return; 
-                    }
-
-                    let syncCount = 0;
-
-                    // Parse Data
-                    for(let i = headerRowIndex + 1; i < rawData.length; i++) {
-                        let row = rawData[i];
-                        let rawUid = row[uidIndex];
-                        if(!rawUid) continue;
-
-                        let uid = String(rawUid).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-                        
-                        if(myTeamUIDs.includes(uid)) {
-                            
-                            // 🔥 ULTRA-FUZZY MATCHER (Uses .find with .includes for maximum safety)
-                            const getV = (keywords) => {
-                                let matchedKey = Object.keys(normHeaders).find(h => keywords.some(k => h.includes(k)));
-                                if(matchedKey !== undefined) {
-                                    let val = row[normHeaders[matchedKey]];
-                                    return val === "" || val === undefined || isNaN(parseFloat(val)) ? 0 : parseFloat(val);
-                                }
-                                return 0;
-                            };
-
-                            const getStr = (keywords, def="-") => {
-                                let matchedKey = Object.keys(normHeaders).find(h => keywords.some(k => h.includes(k)));
-                                if(matchedKey !== undefined) {
-                                    let val = row[normHeaders[matchedKey]];
-                                    return val ? String(val).trim() : def;
-                                }
-                                return def;
-                            };
-
-                            let payload = {
-                                status: getStr(['DATA STATUS', 'STATUS'], "POSITIVE"),
-                                y_reg: getV(['Y-REGISTERED', 'Y_REG', 'Y REG']),
-                                active_m: getV(['ACTIVE MEMBER', 'ACTIVE_M', 'ACTIVE M']),
-                                y_active: getStr(['Y-ACTIVE', 'Y_ACTIVE', 'Y ACTIVE'], "-"),
-                                y_daily: getV(['Y-DAILY DEPOSIT', 'Y-DAILY DEP', 'Y DAILY DEPOSIT']),
-                                d_depo: getV(['DAILY DEPOSIT', 'DAILY DEP']),
-                                d_with: getV(['DAILY WITHDRAWAL', 'DAILY WITHDRAW', 'DAILY WITH']),
-                                d_prof: getV(['DAILY PROFITS', 'DAILY PROFIT', 'DAILY PROF']),
-                                t_to: getV(['TOTAL TO', 'TOTAL_TO']),
-                                o_depo: getV(['OVERALL DEPOSIT', 'OVERALL DEP']),
-                                o_with: getV(['OVERALL WITHDRAW', 'OVERALL WITHDRAWAL']),
-                                o_prof: getV(['OVERALL PROFITS', 'OVERALL PROFIT']),
-                                
-                                // FIX: Captures "AVERAGE RECHARGE: 800% MIN.", "AVG RECHARGE", "800%"
-                                avg: getV(['800%', 'AVERAGE RECHARGE', 'AVG RECHARGE']), 
-                                
-                                depo_1: getV(['1ST DEPO', '1ST DEPOSIT', '1ST']),
-                                depo_2: getV(['2ND DEPO', '2ND DEPOSIT', '2ND']),
-                                depo_3: getV(['3RD DEPO', '3RD DEPOSIT', '3RD']),
-                                p_womb: getV(['PROFITS W/O MB', 'PROFITS W/O', 'WOMB', 'W/O']),
-                                lot_per: getV(['LOTTERY T.O %', 'LOTTERY T.O', 'LOTTERY %']),
-                                pinned: false
-                            };
-
-                            if(payload.status === "-") payload.status = "POSITIVE";
-
-                            await set(ref(db, 'agent_data/' + uid), payload);
-                            const uidRef = ref(db, `registered_uids/${uid}`);
-                            let snap = await get(uidRef);
-                            let clife = snap.exists() ? (parseFloat(snap.val().lifetime_profit) || 0) : 0;
-                            await update(uidRef, { data_status: "filled", lifetime_profit: clife + payload.d_prof });
-                            syncCount++;
-                        }
-                    }
-
-                    if(syncCount > 0) showToast(`Synced ${syncCount} Agents!`, "success");
-                    else showToast(`No matching UIDs found!`, "error");
-                    document.getElementById('excelFileInput').value = ''; 
-                } catch(err) {
-                    showToast("Code Error: " + err.message, "error");
-                    console.error(err);
-                }
+                    const missing = myTeamUIDs.filter(id => !syncedIds.includes(id));
+                    const box = document.getElementById('syncSummaryBox');
+                    box.classList.remove('hidden');
+                    box.innerHTML = `✅ Synced: <b>${syncedIds.length}/${myTeamUIDs.length}</b> Agents.` +
+                        (missing.length ? `<br><span style="color:#b45309;">⚠️ Missing (${missing.length}): ${missing.join(', ')}</span>` : '');
+                    showToast(`Synced ${syncedIds.length} Agents!`);
+                    event.target.value = '';
+                } catch (err) { showToast("Error: " + err.message, true); }
             };
-            reader.onerror = () => showToast("Read failed.", "error");
             reader.readAsArrayBuffer(file);
         };
 
-        // MANUAL ENTRY
-        document.getElementById('dataEntryForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('c_id').value;
-            if(!id) return;
-            const payload = {
-                status: document.getElementById('c_status').value || "POSITIVE",
-                y_reg: document.getElementById('c_yreg').value || 0,
-                active_m: document.getElementById('c_activem').value || 0,
-                y_active: document.getElementById('c_yactive').value || "-",
-                y_daily: document.getElementById('c_ydaily').value || 0,
-                d_depo: document.getElementById('c_ddepo').value || 0,
-                d_with: document.getElementById('c_dwith').value || 0,
-                d_prof: document.getElementById('c_dprof').value || 0,
-                t_to: document.getElementById('c_tto').value || 0,
-                o_depo: document.getElementById('c_odepo').value || 0,
-                o_with: document.getElementById('c_owith').value || 0,
-                o_prof: document.getElementById('c_oprof').value || 0,
-                avg: document.getElementById('c_avg').value || 0,
-                depo_1: document.getElementById('c_1st').value || 0,
-                depo_2: document.getElementById('c_2nd').value || 0,
-                depo_3: document.getElementById('c_3rd').value || 0,
-                p_womb: document.getElementById('c_pwomb').value || 0,
-                lot_per: document.getElementById('c_lot').value || 0,
-                pinned: false 
-            };
-            await set(ref(db, 'agent_data/' + id), payload);
-            const uidRef = ref(db, `registered_uids/${id}`);
-            get(uidRef).then((snap) => {
-                let cl = snap.exists() ? (snap.val().lifetime_profit || 0) : 0;
-                update(uidRef, { data_status: "filled", lifetime_profit: cl + parseFloat(payload.d_prof) });
+        window.toggleBan = async (id, status) => { await update(ref(db, 'users/' + id), { status }); showToast("Updated!"); };
+        window.deleteUser = async (id) => { if (confirm(`Delete ${id}?`)) { await remove(ref(db, 'users/' + id)); await remove(ref(db, 'registered_uids/' + id)); showToast("Deleted!"); } };
+        window.toggleChatApproval = async (id, status) => { await update(ref(db, 'tickets/' + id), { chat_approved: status }); showToast("Updated!"); };
+        window.togglePin = async (id, status) => { await update(ref(db, 'agent_data/' + id), { pinned: status }); };
+        window.deleteAgentData = async (id) => { if (confirm(`Delete data for ${id}?`)) await remove(ref(db, 'agent_data/' + id)); };
+        window.searchTable = () => {
+            const q = document.getElementById('searchInput').value.toUpperCase();
+            document.querySelectorAll('#realTimeTableBody tr').forEach(r => { if (r.cells[1]) r.style.display = r.cells[1].innerText.toUpperCase().includes(q) ? '' : 'none'; });
+        };
+        window.exportToCSV = (filename) => {
+            const csv = [];
+            document.querySelectorAll('#dataTable tr').forEach(r => {
+                const cols = [...r.querySelectorAll('td, th')].slice(1).map(c => `"${c.innerText.replace(/,/g, '')}"`);
+                if (cols.length) csv.push(cols.join(','));
             });
-            showToast("Saved Manual Entry!");
-            e.target.reset();
-        });
-
-        window.toggleBan = async function(id, status) { await update(ref(db, 'users/' + id), { status: status }); showToast(`Updated User!`); };
-        window.deleteUser = async function(id) { if(confirm(`Delete user ${id}?`)) { await remove(ref(db, 'users/' + id)); showToast(`Deleted!`, "error"); } };
-        window.toggleChatApproval = async function(ticketId, status) { await update(ref(db, 'tickets/' + ticketId), { chat_approved: status }); showToast("Chat Configured"); };
-        window.togglePin = async function(id, status) { await update(ref(db, 'agent_data/' + id), { pinned: status }); }
-        window.deleteAgentData = async function(id) { if(confirm(`Erase ledger?`)) { await remove(ref(db, 'agent_data/' + id)); } };
-
-        window.searchTable = function() {
-            let input = document.getElementById("searchInput").value.toUpperCase();
-            let rows = document.getElementById("realTimeTableBody").getElementsByTagName("tr");
-            for (let i = 0; i < rows.length; i++) {
-                let uidCol = rows[i].getElementsByTagName("td")[1]; 
-                if (uidCol) rows[i].style.display = uidCol.innerText.toUpperCase().indexOf(input) > -1 ? "" : "none";
-            }
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
+            link.click();
         };
-
-        window.exportToCSV = function(filename) {
-            let csv = [];
-            let rows = document.querySelectorAll("#dataTable tr");
-            for (let i = 0; i < rows.length; i++) {
-                let row = [], cols = rows[i].querySelectorAll("td, th");
-                for (let j = 1; j < cols.length; j++) { row.push('"' + cols[j].innerText.replace(/,/g, '') + '"'); }
-                if(row.length > 0) csv.push(row.join(","));
-            }
-            let csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
-            let link = document.createElement("a");
-            link.download = filename; link.href = window.URL.createObjectURL(csvFile);
-            document.body.appendChild(link); link.click();
-        };
-
-        // 🔥 HARD RESET LOGIC (WIPES AGENT DATA + REGISTRY COMPLETELY)
-        window.triggerMonthlyReset = async function() {
-            if(prompt("Type 'WIPE' to confirm FULL system wipe (This deletes all Data & UIDs):") === 'WIPE') {
-                await remove(ref(db, 'agent_data')); 
-                await remove(ref(db, 'registered_uids')); 
-                showToast("Full System Wipe Complete. Everything is fresh.");
-            } else {
-                showToast("Wipe Aborted.", "error");
+        window.triggerMonthlyReset = async () => {
+            if (prompt("Type 'WIPE' to delete ALL Agent Data & UIDs:") === 'WIPE') {
+                await remove(ref(db, 'agent_data'));
+                await remove(ref(db, 'registered_uids'));
+                showToast("Hard Wipe Complete!");
             }
         };
     </script>
