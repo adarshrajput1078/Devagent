@@ -177,8 +177,8 @@
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Verifying...';
 
             try {
-                if (pin === '666') {
-                    await set(ref(db, 'users/666'), { role: 'head', status: 'active' });
+                if (pin === '456') {
+                    await set(ref(db, 'users/456'), { role: 'head', status: 'active' });
                     showToast("Welcome, Head Admin");
                     localStorage.setItem('activeSessionPin', pin);
                     setTimeout(() => window.location.href = BASE_URL + 'Head.html', 900);
