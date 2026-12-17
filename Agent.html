@@ -3,205 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b1116">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>TEAM RJ26 X BDG GAME | Agent Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        if (!localStorage.getItem('activeSessionPin')) {
-            window.location.replace('https://adarshrajput1078.github.io/Devagent/index.html');
-        }
-    </script>
-
+    <script>if (!localStorage.getItem('activeSessionPin')) window.location.replace('https://adarshrajput1078.github.io/Devagent/index.html');</script>
     <style>
         :root {
-            --bg: #f4f7f4; --surface: #ffffff; --forest: #143d29; --forest-dark: #0e2a1c;
-            --text: #111814; --muted: #6b7871; --border: #e5ebe7;
-            --green: #15803d; --green-bg: #eaf6ee; --red: #dc2626; --red-bg: #fef2f2;
-            --amber: #b45309; --amber-bg: #fffbeb;
+            --bg: #0b1116; --surface: #121b22; --surface-2: #18232c; --border: #23323e;
+            --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.12);
+            --text: #f1f5f9; --muted: #8b9eb0; --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.12);
+            --amber: #f59e0b; --amber-soft: rgba(245, 158, 11, 0.12);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding-bottom: 85px; }
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; padding-bottom: 84px; }
         .mono { font-family: 'JetBrains Mono', monospace; }
         .hidden { display: none !important; }
         input, select, button { outline: none; font-family: inherit; }
 
-        #toast { position: fixed; top: -80px; left: 50%; transform: translateX(-50%); background: var(--forest-dark); color: #fff; padding: 12px 22px; border-radius: 50px; font-size: 13px; font-weight: 600; z-index: 9999; transition: 0.35s; }
-        #toast.show { top: 20px; }
+        #toast { position: fixed; top: -70px; left: 50%; transform: translateX(-50%); background: var(--surface-2); color: #fff; border: 1px solid var(--accent); padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 9999; transition: top 0.3s; }
+        #toast.show { top: 18px; }
 
-        #vipLoader { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
-        .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--forest); border-radius: 50%; animation: spin 0.8s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        #vipLoader { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+        .loader-bar { width: 120px; height: 3px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+        .loader-fill { width: 45%; height: 100%; background: var(--accent); animation: slideBar 1s ease-in-out infinite; }
+        @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 
-        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
-        .top-left { display: flex; align-items: center; gap: 12px; }
-        .brand-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--forest); color: #d1fae5; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
-        .greet-title { font-size: 14px; font-weight: 700; }
-        .greet-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-        .icon-circle { width: 36px; height: 36px; border-radius: 50%; background: #eef2ef; color: var(--red); border: none; display: grid; place-items: center; cursor: pointer; }
+        .topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+        .brand-logo { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #10b981, #059669); color: #052014; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+        .btn-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); border: 1px solid rgba(239,68,68,0.25); color: var(--red); display: grid; place-items: center; cursor: pointer; }
 
-        .ticker { background: var(--forest-dark); color: #d1fae5; padding: 8px 16px; font-size: 11px; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 8px; }
-        .container { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+        .sec-title { font-size: 11px; font-weight: 700; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between; }
 
-        .overview-head { margin-bottom: 16px; }
-        .overview-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
-        .overview-date { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
-        .live-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; margin-top: 10px; }
-        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+        .hero-sal { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+        .sal-big { font-size: 30px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--accent); margin: 4px 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .m-box { background: var(--bg); border: 1px solid var(--border); padding: 11px; border-radius: 10px; }
+        .m-box span { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 4px; }
+        .m-box strong { font-size: 14px; font-family: 'JetBrains Mono', monospace; }
 
-        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(17,24,20,0.025); }
-        .stat-top { display: flex; justify-content: space-between; align-items: center; }
-        .stat-label { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-        .stat-icon { width: 32px; height: 32px; border-radius: 10px; background: #eef2ef; color: var(--forest); display: grid; place-items: center; font-size: 13px; }
-        .stat-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
-        .stat-val { font-size: 26px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+        .rely-bar { background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; padding: 11px 14px; border-radius: 12px; font-size: 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 12px; }
+        .cond-item { display: flex; justify-content: space-between; padding: 9px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+        .cond-item.pass { background: var(--accent-soft); color: #34d399; }
+        .cond-item.fail { background: var(--red-soft); color: #f87171; }
+        .audit-box { margin-top: 10px; padding: 13px; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; }
+        .audit-ok { background: var(--accent-soft); color: #34d399; }
+        .audit-warn { background: var(--red-soft); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+        .audit-info { background: var(--amber-soft); color: #fbbf24; }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .m-box { background: #f8faf8; border: 1px solid var(--border); padding: 12px; border-radius: 12px; }
-        .m-box span { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 4px; }
-        .m-box strong { font-size: 15px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+        .input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 11px 13px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--accent); color: #052014; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .btn-danger { background: var(--red); color: #fff; margin-top: 8px; }
 
-        .sec-title { font-size: 12px; font-weight: 700; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; margin-bottom: 12px; display: flex; justify-content: space-between; }
-
-        .rely-banner { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber); padding: 12px 14px; border-radius: 14px; font-size: 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 12px; }
-
-        .cond-list { display: flex; flex-direction: column; gap: 8px; }
-        .cond-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
-        .cond-item.pass { background: var(--green-bg); color: var(--forest-dark); }
-        .cond-item.fail { background: var(--red-bg); color: #991b1b; }
-        .audit-box { margin-top: 12px; padding: 14px; border-radius: 14px; font-size: 13px; font-weight: 600; line-height: 1.5; }
-        .audit-ok { background: var(--green-bg); border: 1px solid #bbf7d0; color: var(--forest-dark); }
-        .audit-warn { background: var(--red-bg); border: 1.5px solid #fca5a5; color: #991b1b; }
-        .audit-info { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber); }
-
-        .input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: #f9fbf9; margin-bottom: 12px; }
-        .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: var(--forest); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
-        .btn-danger { background: var(--red); margin-top: 10px; }
-
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 60; }
-        .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 12px; border-radius: 10px; }
-        .nav-btn i { font-size: 17px; }
-        .nav-btn.active { color: var(--forest); background: var(--green-bg); }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 60; }
+        .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; padding: 5px 14px; border-radius: 10px; }
+        .nav-btn i { font-size: 16px; }
+        .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
     </style>
 </head>
 <body>
-
-    <div id="vipLoader"><div class="spinner"></div><div class="mono" style="font-size:12px; color:var(--muted);">TEAM RJ26 X BDG GAME...</div></div>
+    <div id="vipLoader"><div class="mono" style="font-size:12px; font-weight:700; color:var(--accent);">AGENT PORTAL</div><div class="loader-bar"><div class="loader-fill"></div></div></div>
     <div id="toast"></div>
 
-    <div class="ticker"><i class="fas fa-bullhorn"></i> <span id="flashMessageDisplay">TEAM RJ26 X BDG GAME · Daily Salary Portal</span></div>
-
     <header class="topbar">
-        <div class="top-left">
-            <div class="brand-badge">RJ</div>
+        <div class="brand-wrap">
+            <div class="brand-logo">RJ</div>
             <div>
-                <div class="greet-title">TEAM RJ26 X BDG GAME</div>
-                <div class="greet-sub">Agent ID: <span id="agentIdDisplay">---</span></div>
+                <div style="font-size:13px; font-weight:800;">TEAM RJ26 X BDG GAME</div>
+                <div class="mono" style="font-size:10px; color:var(--muted);">Agent ID: <span id="agentIdDisplay">---</span></div>
             </div>
         </div>
-        <button class="icon-circle" id="logoutBtn" title="Logout"><i class="fas fa-power-off"></i></button>
+        <button class="btn-icon" id="logoutBtn"><i class="fas fa-power-off"></i></button>
     </header>
 
     <main class="container">
-
         <section id="tab-perf" class="app-tab">
-            <div class="overview-head">
-                <h1>Overview</h1>
-                <div class="overview-date" id="todayDateDisplay">Daily snapshot</div>
-                <div class="live-pill"><span class="live-dot"></span> Live updates</div>
-            </div>
-
-            <div id="targetBanner" class="stat-card hidden" style="background:var(--green-bg); border-color:#bbf7d0; padding:14px;">
-                <div class="mono" style="font-size:12px; font-weight:700; color:var(--forest-dark);">🎯 TARGET: Hit ₹<span id="t_amt">0</span> → Win <span id="t_rwd">Bonus</span></div>
-            </div>
-
-            <div id="dataContainer">
-                <div class="stat-card" style="text-align:center; padding:40px 20px;">
-                    <div class="mono" style="font-size:13px; color:var(--muted);">Awaiting today's data sync...</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="tab-rewards" class="app-tab hidden">
-            <div class="stat-card">
-                <div class="sec-title"><span>Active Gift Codes</span></div>
-                <div id="giftCodesContainer" class="mono" style="text-align:center; color:var(--muted); font-size:12px;">No active codes.</div>
-            </div>
+            <div id="dataContainer"><div class="card mono" style="text-align:center; padding:36px; font-size:12px; color:var(--muted);">Awaiting today's Excel sync...</div></div>
         </section>
 
         <section id="tab-support" class="app-tab hidden">
-            <div class="stat-card">
+            <div class="card">
                 <div class="sec-title"><span>Raise Support Ticket</span></div>
                 <form id="ticketForm">
-                    <select id="t_type" class="input" required>
-                        <option value="Salary Query">Salary Query (10% Shortfall)</option>
-                        <option value="Deposit Pending">Deposit Pending</option>
-                        <option value="Withdrawal Issue">Withdrawal Issue</option>
-                    </select>
-                    <input type="tel" id="t_uid" class="input" placeholder="Player / Agent UID" required>
-                    <input type="text" id="t_detail" class="input" placeholder="UTR / Issue Details" required>
+                    <select id="t_type" class="input"><option value="Salary Query">Salary Query (10% Shortfall)</option><option value="Deposit Pending">Deposit Pending</option><option value="Withdrawal Issue">Withdrawal Issue</option></select>
+                    <input type="text" id="t_uid" class="input" placeholder="UID" required>
+                    <input type="text" id="t_detail" class="input" placeholder="Issue Details" required>
                     <button type="submit" class="btn">Submit Ticket</button>
                 </form>
             </div>
-            <div class="stat-card">
+            <div class="card">
                 <div class="sec-title"><span>My Tickets</span></div>
                 <div id="myTicketsContainer" class="mono" style="font-size:12px; color:var(--muted); text-align:center;">No tickets yet.</div>
             </div>
         </section>
-
     </main>
 
     <nav class="bottom-nav">
-        <button class="nav-btn active" data-target="tab-perf"><i class="fas fa-th-large"></i><span>Overview</span></button>
-        <button class="nav-btn" data-target="tab-rewards"><i class="fas fa-gift"></i><span>Rewards</span></button>
+        <button class="nav-btn active" data-target="tab-perf"><i class="fas fa-chart-pie"></i><span>My Report</span></button>
         <button class="nav-btn" data-target="tab-support"><i class="fas fa-headset"></i><span>Support</span></button>
     </nav>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, get, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        const firebaseConfig = {
+        const app = initializeApp({
             apiKey: "AIzaSyChJ-rSaMollI_z_2hw93lK5AaA5U7Ig9A",
             authDomain: "vadminportal.firebaseapp.com",
             databaseURL: "https://vadminportal-default-rtdb.firebaseio.com",
             projectId: "vadminportal"
-        };
-        const app = initializeApp(firebaseConfig);
+        });
         const db = getDatabase(app);
         const BASE_URL = "https://adarshrajput1078.github.io/Devagent/";
         const sessionPin = localStorage.getItem('activeSessionPin');
 
-        document.getElementById('todayDateDisplay').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · Daily snapshot';
-
-        window.showToast = (msg, err = false) => {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.style.background = err ? '#dc2626' : '#0e2a1c';
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3000);
-        };
+        const showToast = (msg) => { const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); };
+        const doLogout = () => { localStorage.removeItem('activeSessionPin'); window.location.replace(BASE_URL + 'index.html'); };
+        document.getElementById('logoutBtn').addEventListener('click', doLogout);
 
         window.openSupportForSalary = (shortPct, actualPct) => {
             document.querySelector('[data-target="tab-support"]').click();
             document.getElementById('t_type').value = 'Salary Query';
             document.getElementById('t_uid').value = sessionPin;
-            document.getElementById('t_detail').value = `All 8 High Salary conditions met, but received ${actualPct}% salary (${shortPct}% short of 10%). Please check.`;
+            document.getElementById('t_detail').value = `All 8 High Salary conditions met, received ${actualPct}% salary (${shortPct}% short of 10%).`;
         };
-
-        const doLogout = () => { localStorage.removeItem('activeSessionPin'); window.location.replace(BASE_URL + 'index.html'); };
-        document.getElementById('logoutBtn').addEventListener('click', doLogout);
-
-        if (sessionPin) {
-            get(ref(db, 'users/' + sessionPin)).then(snap => {
-                if (snap.exists() && snap.val().role === 'agent' && snap.val().status !== 'banned') {
-                    document.getElementById('agentIdDisplay').innerText = sessionPin;
-                    document.getElementById('vipLoader').style.display = 'none';
-                    initAgentData();
-                } else doLogout();
-            }).catch(doLogout);
-        }
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -212,91 +142,63 @@
             });
         });
 
-        function initAgentData() {
-            onValue(ref(db, 'system_config/marquee'), s => { if (s.exists()) document.getElementById('flashMessageDisplay').innerText = s.val(); });
-            onValue(ref(db, 'system_targets'), s => {
-                if (s.exists()) {
-                    document.getElementById('t_amt').innerText = s.val().amount;
-                    document.getElementById('t_rwd').innerText = s.val().reward;
-                    document.getElementById('targetBanner').classList.remove('hidden');
-                }
-            });
+        // Live Session + Maintenance Guard
+        onValue(ref(db, 'users/' + sessionPin), snap => {
+            if (!snap.exists() || snap.val().role !== 'agent' || snap.val().status === 'banned') return doLogout();
+            document.getElementById('agentIdDisplay').innerText = sessionPin;
+            if (document.getElementById('vipLoader').style.display !== 'none') {
+                document.getElementById('vipLoader').style.display = 'none';
+                initAgent();
+            }
+        });
+        onValue(ref(db, 'system_config/maintenance'), s => { if (s.exists() && s.val() === true) doLogout(); });
 
+        function initAgent() {
             onValue(ref(db, 'agent_data/' + sessionPin), snap => {
                 if (!snap.exists()) return;
                 const d = snap.val();
-
-                const oProf = Number(d.o_prof || 0), dProf = Number(d.d_prof || 0), reg = Number(d.y_reg || 0);
-                const d1 = Number(d.depo_1 || 0), d2 = Number(d.depo_2 || 0), d3 = Number(d.depo_3 || 0);
-                const act = Number(d.active_m || 0), lot = Number(d.lot_per || 0), tBal = Number(d.team_balance || 0);
-                const fSal = Number(d.final_salary || 0), dSal = Number(d.daily_salary || 0);
-
-                const ratio2 = d1 > 0 ? (d2 / d1) * 100 : 0;
-                const ratio3 = d1 > 0 ? (d3 / d1) * 100 : 0;
+                const oP = Number(d.o_prof||0), dP = Number(d.d_prof||0), reg = Number(d.y_reg||0);
+                const d1 = Number(d.depo_1||0), d2 = Number(d.depo_2||0), d3 = Number(d.depo_3||0);
+                const act = Number(d.active_m||0), lot = Number(d.lot_per||0), tBal = Number(d.team_balance||0), fSal = Number(d.final_salary||0);
+                const r2 = d1 > 0 ? (d2 / d1) * 100 : 0, r3 = d1 > 0 ? (d3 / d1) * 100 : 0;
 
                 const checks = [
-                    { label: 'Overall Profits Positive', ok: oProf > 0, val: `₹${oProf.toLocaleString('en-IN')}` },
-                    { label: 'Daily Profits Positive', ok: dProf > 0, val: `₹${dProf.toLocaleString('en-IN')}` },
+                    { label: 'Overall Profits Positive', ok: oP > 0, val: `₹${oP}` },
+                    { label: 'Daily Profits Positive', ok: dP > 0, val: `₹${dP}` },
                     { label: 'New Registrations', ok: reg > 0, val: `${reg}` },
                     { label: 'Daily 1st Recharge', ok: d1 > 0, val: `${d1}` },
                     { label: 'Must Active Everyday', ok: act > 0, val: `${act}` },
                     { label: 'Lottery T.O (≥ 3.0%)', ok: lot >= 3.0, val: `${lot}%` },
-                    { label: 'Ratio (2nd ≥40%, 3rd ≥30%)', ok: (ratio2 >= 40 && ratio3 >= 30), val: `${ratio2.toFixed(0)}% / ${ratio3.toFixed(0)}%` },
-                    { label: 'Team Balance < Overall Profit', ok: tBal < oProf, val: `₹${tBal.toLocaleString('en-IN')}` }
+                    { label: 'Ratio (2nd ≥40%, 3rd ≥30%)', ok: (r2 >= 40 && r3 >= 30), val: `${r2.toFixed(0)}% / ${r3.toFixed(0)}%` },
+                    { label: 'Team Balance < Overall Profit', ok: tBal < oP, val: `₹${tBal}` }
                 ];
-                const passedCount = checks.filter(c => c.ok).length;
-                const allPassed = passedCount === checks.length;
+                const passed = checks.filter(c => c.ok).length, allOk = passed === 8;
 
                 let auditHtml = '';
-                if (allPassed) {
-                    const actualPct = dProf > 0 ? (fSal / dProf) * 100 : 0;
-                    if (actualPct >= 10) {
-                        auditHtml = `<div class="audit-box audit-ok">🎉 Congratulations! Saari 8 conditions poori hain aur salary proper <b>${actualPct.toFixed(1)}%</b> (≥ 10%) aayi hai. Keep up the great work! 🔥</div>`;
-                    } else {
-                        const shortPct = (10 - actualPct).toFixed(1);
-                        auditHtml = `<div class="audit-box audit-warn">
-                            ⚠️ <b>Salary Shortfall Alert!</b><br>
-                            Saari 8 conditions poori hone ke baad bhi salary sirf <b>${actualPct.toFixed(1)}%</b> aayi hai — jo 10% se <b>${shortPct}% kam</b> hai. Is baare mein Manager se baat karein.
-                            <button class="btn btn-danger" onclick="window.openSupportForSalary('${shortPct}', '${actualPct.toFixed(1)}')"><i class="fas fa-headset"></i> Manager Se Baat Karein</button>
-                        </div>`;
+                if (allOk) {
+                    const pct = dP > 0 ? (fSal / dP) * 100 : 0;
+                    if (pct >= 10) auditHtml = `<div class="audit-box audit-ok">🎉 All 8 conditions met! Salary is ${pct.toFixed(1)}% (≥ 10%). Keep up the great work!</div>`;
+                    else {
+                        const sh = (10 - pct).toFixed(1);
+                        auditHtml = `<div class="audit-box audit-warn">⚠️ All 8 conditions met, but salary is ${pct.toFixed(1)}% (${sh}% short of 10%). Contact Management.<button class="btn btn-danger" onclick="window.openSupportForSalary('${sh}','${pct.toFixed(1)}')">Contact Manager</button></div>`;
                     }
-                } else {
-                    auditHtml = `<div class="audit-box audit-info">ℹ️ High Salary (10%) ke liye <b>${passedCount}/8</b> conditions poori hui hain.</div>`;
-                }
+                } else auditHtml = `<div class="audit-box audit-info">ℹ️ ${passed}/8 High Salary conditions met.</div>`;
 
-                const isBad = String(d.status).toUpperCase().includes('DROP') || String(d.status).toUpperCase().includes('NEG');
-                const relyHtml = (d.rely && d.rely !== 'None' && d.rely !== '-') ? `<div class="rely-banner">⚠️ RELY NOTICE: ${d.rely}</div>` : '';
+                const relyHtml = (d.rely && d.rely !== 'None' && d.rely !== '-') ? `<div class="rely-bar">⚠️ RELY: ${d.rely}</div>` : '';
 
                 document.getElementById('dataContainer').innerHTML = `
-                    <div class="stat-card" style="background:var(--forest); color:#fff; border:none;">
-                        <div class="stat-top"><span class="stat-label" style="color:#a7f3d0;">Final salary</span><span class="mono" style="font-size:11px; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,0.15);">${d.status || 'NORMAL'}</span></div>
-                        <div class="stat-bottom">
-                            <span class="stat-val" style="color:#fff; font-size:32px;">₹${fSal.toLocaleString('en-IN')}</span>
-                            <span class="mono" style="font-size:12px; color:#a7f3d0;">Daily Sal: ₹${dSal.toLocaleString('en-IN')}</span>
-                        </div>
+                    <div class="hero-sal">
+                        <div class="sec-title"><span>Final Salary</span><span style="color:var(--accent);">${d.status||'NORMAL'}</span></div>
+                        <div class="sal-big">₹${fSal.toLocaleString('en-IN')}</div>
+                        <div class="mono" style="font-size:11px; color:var(--muted);">Daily Salary: ₹${Number(d.daily_salary||0).toLocaleString('en-IN')} · Daily Profit: ₹${dP.toLocaleString('en-IN')}</div>
                     </div>
-
                     ${relyHtml}
-
-                    <div class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Daily profit</span><div class="stat-icon"><i class="fas fa-chart-line"></i></div></div>
-                        <div class="stat-bottom"><span class="stat-val">₹${dProf.toLocaleString('en-IN')}</span><span class="mono" style="font-size:12px; color:${dProf<0?'var(--red)':'var(--green)'};">${dProf<0?'↘ Negative':'↗ Positive'}</span></div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Active members</span><div class="stat-icon"><i class="fas fa-users"></i></div></div>
-                        <div class="stat-bottom"><span class="stat-val">${act}</span><span class="mono" style="font-size:12px; color:var(--muted);">Y-Active: ${d.y_active ?? 0}</span></div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="sec-title"><span>High Salary Conditions</span><span style="color:${allPassed?'var(--green)':'var(--amber)'};">${passedCount}/8 Met</span></div>
-                        <div class="cond-list">
-                            ${checks.map(c => `<div class="cond-item ${c.ok?'pass':'fail'}"><span>${c.ok?'✅':'❌'} ${c.label}</span><span class="mono">${c.val}</span></div>`).join('')}
-                        </div>
+                    <div class="card">
+                        <div class="sec-title"><span>High Salary Audit</span><span>${passed}/8</span></div>
+                        ${checks.map(c => `<div class="cond-item ${c.ok?'pass':'fail'}"><span>${c.ok?'✅':'❌'} ${c.label}</span><span class="mono">${c.val}</span></div>`).join('')}
                         ${auditHtml}
                     </div>
-
-                    <div class="stat-card">
+                    <div class="card">
                         <div class="sec-title"><span>Daily Operations</span></div>
                         <div class="grid-2">
                             <div class="m-box"><span>Daily Deposit</span><strong>₹${Number(d.d_depo||0).toLocaleString('en-IN')}</strong></div>
@@ -305,62 +207,37 @@
                             <div class="m-box"><span>Total T.O</span><strong>${Number(d.t_to||0).toLocaleString('en-IN')}</strong></div>
                         </div>
                     </div>
-
-                    <div class="stat-card">
+                    <div class="card">
                         <div class="sec-title"><span>Overall & Team Balance</span></div>
                         <div class="grid-2">
                             <div class="m-box"><span>Team Balance</span><strong>₹${tBal.toLocaleString('en-IN')}</strong></div>
-                            <div class="m-box"><span>Overall Profit</span><strong style="color:var(--green);">₹${oProf.toLocaleString('en-IN')}</strong></div>
+                            <div class="m-box"><span>Overall Profit</span><strong style="color:var(--accent);">₹${oP.toLocaleString('en-IN')}</strong></div>
                             <div class="m-box"><span>Overall Deposit</span><strong>₹${Number(d.o_depo||0).toLocaleString('en-IN')}</strong></div>
                             <div class="m-box"><span>Overall Withdraw</span><strong>₹${Number(d.o_with||0).toLocaleString('en-IN')}</strong></div>
                         </div>
                     </div>
-
-                    <div class="stat-card">
-                        <div class="sec-title"><span>Deposits & Ratios</span></div>
-                        <div class="grid-3" style="margin-bottom:10px;">
+                    <div class="card">
+                        <div class="sec-title"><span>Deposits & Metrics</span></div>
+                        <div class="grid-3" style="margin-bottom:8px;">
                             <div class="m-box"><span>1st Depo</span><strong>${d1}</strong></div>
                             <div class="m-box"><span>2nd Depo</span><strong>${d2}</strong></div>
                             <div class="m-box"><span>3rd Depo</span><strong>${d3}</strong></div>
                         </div>
                         <div class="grid-3">
                             <div class="m-box"><span>Register</span><strong>${reg}</strong></div>
-                            <div class="m-box"><span>Avg Rechg</span><strong>${d.avg ?? 0}</strong></div>
-                            <div class="m-box"><span>Lottery %</span><strong style="color:${lot<3?'var(--red)':'var(--green)'};">${lot}%</strong></div>
+                            <div class="m-box"><span>Avg Rechg</span><strong>${d.avg??0}</strong></div>
+                            <div class="m-box"><span>Lottery %</span><strong>${lot}%</strong></div>
                         </div>
-                    </div>
-                `;
-            });
-
-            onValue(ref(db, 'gift_codes'), snap => {
-                const c = document.getElementById('giftCodesContainer');
-                c.innerHTML = '';
-                if (snap.exists()) {
-                    snap.forEach(ch => {
-                        const d = ch.val();
-                        c.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1.5px dashed var(--forest); border-radius:12px; margin-bottom:10px; text-align:left;">
-                            <div><b>${ch.key}</b><div style="font-size:11px; color:var(--muted);">${d.condition}</div></div>
-                            <span style="background:var(--forest); color:#fff; padding:6px 12px; border-radius:8px; font-weight:700;">₹${d.amount}</span>
-                        </div>`;
-                    });
-                } else c.innerHTML = 'No active codes.';
+                    </div>`;
             });
 
             onValue(ref(db, 'tickets'), snap => {
-                const c = document.getElementById('myTicketsContainer');
-                let html = '';
-                if (snap.exists()) {
-                    snap.forEach(ch => {
-                        const t = ch.val();
-                        if (t.agent_pin === sessionPin) {
-                            html += `<div style="text-align:left; padding:12px; border:1px solid var(--border); border-radius:12px; margin-bottom:10px;">
-                                <div style="display:flex; justify-content:space-between;"><b>${t.type}</b><span style="color:var(--forest); font-weight:700;">${t.status}</span></div>
-                                <div style="font-size:11px; color:var(--muted); margin-top:4px;">UID: ${t.uid} · ${t.detail}</div>
-                            </div>`;
-                        }
-                    });
-                }
-                c.innerHTML = html || 'No tickets yet.';
+                const c = document.getElementById('myTicketsContainer'); let h = '';
+                if (snap.exists()) snap.forEach(ch => {
+                    const t = ch.val();
+                    if (t.agent_pin === sessionPin) h += `<div style="text-align:left; padding:10px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px;"><b>${t.type}</b> <span style="float:right; color:var(--accent);">${t.status}</span><div style="font-size:11px; color:var(--muted); margin-top:4px;">${t.detail}</div></div>`;
+                });
+                c.innerHTML = h || 'No tickets yet.';
             });
         }
 
