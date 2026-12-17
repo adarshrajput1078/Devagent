@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b1116">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>TEAM RJ26 X BDG GAME | Master CEO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>if (!localStorage.getItem('activeSessionPin')) window.location.replace('https://adarshrajput1078.github.io/Devagent/index.html');</script>
+    <style>
+        :root {
+            --bg: #0b1116; --surface: #121b22; --surface-2: #18232c; --border: #23323e;
+            --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.12);
+            --text: #f1f5f9; --muted: #8b9eb0; --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.12);
+            --amber: #f59e0b; --amber-soft: rgba(245, 158, 11, 0.12); --radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; padding-bottom: 84px; -webkit-font-smoothing: antialiased; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .hidden { display: none !important; }
+        input, select, button { outline: none; font-family: inherit; }
+
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .anim-in { animation: fadeSlide 0.22s ease forwards; }
+
+        #toast { position: fixed; top: -70px; left: 50%; transform: translateX(-50%); background: var(--surface-2); color: #fff; border: 1px solid var(--accent); padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 9999; transition: top 0.3s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.45); white-space: nowrap; }
+        #toast.show { top: 18px; }
+        #toast.err { border-color: var(--red); color: #fecaca; }
+
+        #vipLoader { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+        .loader-bar { width: 120px; height: 3px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+        .loader-fill { width: 45%; height: 100%; background: var(--accent); animation: slideBar 1s ease-in-out infinite; }
+        @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+        .topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+        .brand-logo { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #10b981, #059669); color: #052014; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+        .top-actions { display: flex; align-items: center; gap: 8px; }
+        .maint-pill { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .maint-pill.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+        .btn-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); border: 1px solid rgba(239,68,68,0.25); color: var(--red); display: grid; place-items: center; cursor: pointer; }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 14px 16px; }
+        .date-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .date-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 220px; }
+        .date-input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 9px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color-scheme: dark; }
+
+        .pnl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .pnl-card.profit { border-left: 4px solid var(--accent); }
+        .pnl-card.loss { border-left: 4px solid var(--red); }
+        .pnl-val { font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 4px 0; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        @media(max-width: 680px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+        .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+        .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 6px; }
+        .kpi-val { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .team-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+        .team-card:active { transform: scale(0.98); }
+        .team-card:hover { border-color: var(--accent); }
+        .team-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .tm-box { background: var(--bg); padding: 8px 10px; border-radius: 9px; }
+        .tm-box span { font-size: 10px; color: var(--muted); display: block; font-family: 'JetBrains Mono', monospace; }
+        .tm-box strong { font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+        .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+        .card-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .card-title i { color: var(--accent); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media(max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+        .input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; }
+        .input:focus { border-color: var(--accent); }
+        .btn { width: 100%; padding: 11px 16px; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.12s; }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: var(--accent); color: #052014; }
+        .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+        .btn-danger { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+        .btn-sm { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 8px; }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { background: var(--surface-2); color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        td { padding: 10px 12px; font-size: 12px; border-bottom: 1px solid #18232c; white-space: nowrap; }
+        .badge { padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace; display: inline-block; }
+        .b-green { background: var(--accent-soft); color: #34d399; }
+        .b-red { background: var(--red-soft); color: #f87171; }
+        .b-amber { background: var(--amber-soft); color: #fbbf24; }
+
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: flex; justify-content: center; align-items: flex-end; padding: 10px; }
+        .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; width: 100%; max-width: 820px; max-height: 86vh; overflow-y: auto; animation: fadeSlide 0.2s ease; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 60; }
+        .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; padding: 5px 12px; border-radius: 10px; }
+        .nav-btn i { font-size: 16px; }
+        .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    </style>
+</head>
+<body>
+    <div id="vipLoader"><div class="mono" style="font-size:12px; font-weight:700; color:var(--accent);">MASTER CEO SUITE</div><div class="loader-bar"><div class="loader-fill"></div></div></div>
+    <div id="toast"></div>
+
+    <!-- TEAM DRILL-DOWN MODAL -->
+    <div id="teamModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+        <div class="modal-box">
+            <div class="card-head">
+                <div class="card-title"><i class="fas fa-sitemap"></i> <span id="tm_title">Team Breakdown</span></div>
+                <button class="btn btn-soft btn-sm" onclick="document.getElementById('teamModal').classList.add('hidden')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="tm_summary" class="kpi-grid"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>UID</th><th>Name</th><th>Deposit</th><th>Withdraw</th><th>Profit</th><th>Funding</th><th>Company Net</th></tr></thead>
+                    <tbody id="tm_members"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+        <div class="modal-box" style="max-width:420px;">
+            <div class="card-head">
+                <div class="card-title"><i class="fas fa-user-edit"></i> Edit Profile (<span id="m_uid" class="mono"></span>)</div>
+                <button class="btn btn-soft btn-sm" onclick="document.getElementById('editModal').classList.add('hidden')"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="editInfoForm">
+                <input type="text" id="m_name" class="input" placeholder="Additional Name">
+                <input type="text" id="m_tg" class="input" placeholder="Telegram (@username)">
+                <input type="url" id="m_channel" class="input" placeholder="Channel Link (https://t.me/...)">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-logo">CEO</div>
+            <div>
+                <div style="font-size:13px; font-weight:800;">TEAM RJ26 X BDG GAME</div>
+                <div class="mono" style="font-size:10px; color:var(--muted);">Master Admin · Multi-Level Engine</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button class="maint-pill" id="maintBtn" onclick="window.toggleMaint()"><i class="fas fa-lock-open"></i> Live</button>
+            <button class="btn-icon" id="logoutBtn"><i class="fas fa-power-off"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="date-strip">
+            <div class="date-group">
+                <input type="date" id="fromDate" class="date-input">
+                <span class="mono" style="font-size:11px; color:var(--muted);">to</span>
+                <input type="date" id="toDate" class="date-input">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="window.recalculateAll()"><i class="fas fa-sync-alt"></i> Apply</button>
+        </div>
+
+        <!-- 1. CEO OVERVIEW -->
+        <section id="tab-home" class="app-tab anim-in">
+            <div id="pnlCard" class="pnl-card profit">
+                <div>
+                    <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase;">Company Net Position</div>
+                    <div class="pnl-val" id="c_net">₹0</div>
+                    <div class="mono" style="font-size:11px; color:var(--muted);" id="c_sub">Gross Profit ₹0 - Funding ₹0</div>
+                </div>
+                <span class="badge b-green" id="c_badge" style="font-size:12px; padding:6px 14px;">IN PROFIT</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-box"><span class="kpi-label">Total Deposit</span><span class="kpi-val" id="c_depo">₹0</span></div>
+                <div class="kpi-box"><span class="kpi-label">Total Withdraw</span><span class="kpi-val" id="c_with">₹0</span></div>
+                <div class="kpi-box"><span class="kpi-label">Team Funding</span><span class="kpi-val" id="c_sal" style="color:var(--amber);">₹0</span></div>
+                <div class="kpi-box"><span class="kpi-label">Gross Profit</span><span class="kpi-val" id="c_prof" style="color:var(--accent);">₹0</span></div>
+            </div>
+
+            <div class="card-head"><div class="card-title"><i class="fas fa-crown" style="color:var(--amber);"></i> Direct Head Teams (Click to Inspect)</div></div>
+            <div id="teamsGrid" class="team-grid"></div>
+        </section>
+
+        <!-- 2. UID DEEP AUDIT -->
+        <section id="tab-search" class="app-tab hidden anim-in">
+            <div class="card">
+                <div class="card-head"><div class="card-title"><i class="fas fa-search"></i> UID Multi-Day History Calculator</div></div>
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="uidSearchBox" class="input" style="margin:0;" placeholder="Enter UID (e.g. 282462)...">
+                    <button class="btn btn-primary btn-sm" style="padding:0 16px;" onclick="window.searchUidHistory()">Analyze</button>
+                </div>
+            </div>
+            <div id="uidResultArea" class="hidden">
+                <div id="uidSummaryCards" class="kpi-grid"></div>
+                <div class="card">
+                    <div class="card-head"><div class="card-title"><i class="fas fa-history"></i> History: <span id="resUidTitle" class="mono"></span></div></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Date</th><th>Status</th><th>Deposit</th><th>Withdraw</th><th>Profit</th><th>Funding</th><th>Company Net</th><th>Lottery %</th></tr></thead>
+                            <tbody id="uidHistoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EXCEL UPLOAD -->
+        <section id="tab-upload" class="app-tab hidden anim-in">
+            <div class="card" style="text-align:center;">
+                <div class="card-head" style="justify-content:center;"><div class="card-title"><i class="fas fa-file-excel"></i> Upload Daily 22-Col Excel</div></div>
+                <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Date select karo aur poori Excel upload karo — saari UIDs aur teams auto-sync ho jayengi.</p>
+                <div style="max-width:240px; margin:0 auto 12px;">
+                    <input type="date" id="uploadDate" class="date-input" style="width:100%; text-align:center;">
+                </div>
+                <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="window.handleExcelUpload(event)">
+                <button class="btn btn-primary" style="width:auto;" onclick="document.getElementById('excelFileInput').click()"><i class="fas fa-upload"></i> Upload Excel Sheet</button>
+                <div id="syncSummaryBox" class="mono hidden" style="margin-top:12px; padding:10px; background:var(--accent-soft); border-radius:10px; font-size:11px; color:#34d399;"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head"><div class="card-title"><i class="fas fa-calendar-check"></i> Saved Dates in Database</div></div>
+                <div id="uploadedDatesList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+            </div>
+        </section>
+
+        <!-- 4. TEAMS, REQUESTS & CONTROL -->
+        <section id="tab-team" class="app-tab hidden anim-in">
+            <div class="card">
+                <div class="card-head"><div class="card-title"><i class="fas fa-user-plus"></i> Create Direct Head / Agent</div></div>
+                <form id="createTeamForm">
+                    <div class="form-grid">
+                        <input type="text" id="newId" class="input" placeholder="Member ID / PIN *" required>
+                        <select id="newRole" class="input"><option value="head_agent">Head Agent (Tier 1)</option><option value="agent">Normal Agent</option></select>
+                        <input type="text" id="newTeamName" class="input" placeholder="Name / Team Name *" required>
+                        <input type="text" id="newTg" class="input" placeholder="TG Username (@user)">
+                    </div>
+                    <input type="url" id="newCh" class="input" placeholder="Channel Link (https://t.me/...)">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-head"><div class="card-title"><i class="fas fa-crown" style="color:var(--amber);"></i> Head Agent Requests</div></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Target UID</th><th>Requested By</th><th>Tier</th><th>Action</th></tr></thead>
+                        <tbody id="headReqTable"><tr><td colspan="4" style="text-align:center; color:var(--muted);">No pending requests.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head"><div class="card-title"><i class="fas fa-users-cog"></i> All Users Control (Stop / Info / Promote)</div></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>UID</th><th>Name</th><th>TG / Channel</th><th>Role</th><th>Status</th><th>Control</th></tr></thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-home"><i class="fas fa-chart-pie"></i><span>CEO View</span></button>
+        <button class="nav-btn" data-target="tab-search"><i class="fas fa-search"></i><span>UID Audit</span></button>
+        <button class="nav-btn" data-target="tab-upload"><i class="fas fa-file-excel"></i><span>Upload</span></button>
+        <button class="nav-btn" data-target="tab-team"><i class="fas fa-users-cog"></i><span>Control</span></button>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, update, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const app = initializeApp({
+            apiKey: "AIzaSyChJ-rSaMollI_z_2hw93lK5AaA5U7Ig9A",
+            authDomain: "vadminportal.firebaseapp.com",
+            databaseURL: "https://vadminportal-default-rtdb.firebaseio.com",
+            projectId: "vadminportal"
+        });
+        const db = getDatabase(app);
+        const BASE_URL = "https://adarshrajput1078.github.io/Devagent/";
+        const sessionPin = localStorage.getItem('activeSessionPin');
+
+        let allUsers = {}, dailyData = {}, isMaint = false, editingUid = null;
+        document.getElementById('uploadDate').value = new Date().toISOString().split('T')[0];
+
+        const showToast = (msg, err = false) => {
+            const t = document.getElementById('toast');
+            t.innerText = msg; t.className = err ? 'show err' : 'show';
+            setTimeout(() => t.className = '', 2800);
+        };
+        const doLogout = () => { localStorage.removeItem('activeSessionPin'); window.location.replace(BASE_URL + 'index.html'); };
+        document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.app-tab').forEach(t => t.classList.add('hidden'));
+                document.getElementById(btn.dataset.target).classList.remove('hidden');
+                window.scrollTo(0, 0);
+            });
+        });
+
+        get(ref(db, 'users/' + sessionPin)).then(snap => {
+            if (snap.exists() && (snap.val().role === 'master' || snap.val().role === 'head')) {
+                document.getElementById('vipLoader').style.display = 'none';
+                initMaster();
+            } else doLogout();
+        }).catch(doLogout);
+
+        function initMaster() {
+            onValue(ref(db, 'system_config/maintenance'), s => {
+                isMaint = s.exists() && s.val() === true;
+                const b = document.getElementById('maintBtn');
+                b.className = isMaint ? 'maint-pill on' : 'maint-pill';
+                b.innerHTML = isMaint ? '<i class="fas fa-lock"></i> Locked' : '<i class="fas fa-lock-open"></i> Live';
+            });
+
+            document.getElementById('createTeamForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('newId').value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                await set(ref(db, 'users/' + id), {
+                    role: document.getElementById('newRole').value, status: 'active', parent_id: 'MASTER', tier: 1,
+                    add_name: document.getElementById('newTeamName').value.trim(),
+                    tg_username: document.getElementById('newTg').value.trim() || '-',
+                    channel_link: document.getElementById('newCh').value.trim() || '', last_login: 'Never'
+                });
+                showToast(`Created ${id}`); e.target.reset();
+            });
+
+            document.getElementById('editInfoForm').addEventListener('submit', async e => {
+                e.preventDefault(); if (!editingUid) return;
+                await update(ref(db, 'users/' + editingUid), {
+                    add_name: document.getElementById('m_name').value.trim() || '-',
+                    tg_username: document.getElementById('m_tg').value.trim() || '-',
+                    channel_link: document.getElementById('m_channel').value.trim() || ''
+                });
+                document.getElementById('editModal').classList.add('hidden');
+                showToast(`Updated ${editingUid}`);
+            });
+
+            onValue(ref(db, 'users'), snap => {
+                allUsers = snap.val() || {};
+                const tb = document.getElementById('usersTableBody'); tb.innerHTML = '';
+                Object.entries(allUsers).forEach(([id, u]) => {
+                    if (u.role === 'master' || u.role === 'head') return;
+                    const isBan = u.status === 'banned', isHead = u.role === 'head_agent';
+                    const ch = u.channel_link ? `<a href="${u.channel_link}" target="_blank" style="color:var(--accent);">Link ↗</a>` : '';
+                    tb.innerHTML += `<tr>
+                        <td class="mono"><b>${id}</b></td><td>${u.add_name||'-'}</td><td class="mono">${u.tg_username||'-'} ${ch}</td>
+                        <td><span class="badge ${isHead?'b-amber':'b-green'}">${isHead?'HEAD T'+(u.tier||1):'AGENT'}</span></td>
+                        <td><span class="badge ${isBan?'b-red':'b-green'}">${isBan?'STOPPED':'ACTIVE'}</span></td>
+                        <td>
+                            <button class="btn btn-soft btn-sm" onclick="window.openEdit('${id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-soft btn-sm" onclick="window.toggleStop('${id}','${isBan?'active':'banned'}')">${isBan?'Resume':'Stop'}</button>
+                            <button class="btn btn-danger btn-sm" onclick="window.delUser('${id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>`;
+                });
+                window.recalculateAll();
+            });
+
+            onValue(ref(db, 'daily_data'), snap => {
+                dailyData = snap.val() || {};
+                const dates = Object.keys(dailyData).sort();
+                document.getElementById('uploadedDatesList').innerHTML = dates.length ? dates.map(d => `<span class="badge b-green">${d} (${Object.keys(dailyData[d]).length})</span>`).join('') : '<span class="mono" style="font-size:12px; color:var(--muted);">No dates uploaded.</span>';
+                if (dates.length && !document.getElementById('fromDate').value) {
+                    document.getElementById('fromDate').value = dates[0];
+                    document.getElementById('toDate').value = dates[dates.length - 1];
+                }
+                window.recalculateAll();
+            });
+
+            onValue(ref(db, 'head_requests'), snap => {
+                const tb = document.getElementById('headReqTable'); tb.innerHTML = ''; let c = 0;
+                if (snap.exists()) {
+                    snap.forEach(ch => {
+                        const r = ch.val();
+                        if (r.status === 'pending') {
+                            c++;
+                            tb.innerHTML += `<tr><td class="mono"><b>${r.target_uid}</b></td><td class="mono">${r.requested_by}</td><td><span class="badge b-amber">T${r.new_tier}</span></td><td><button class="btn btn-primary btn-sm" onclick="window.handleReq('${ch.key}','${r.target_uid}',${r.new_tier},true)">Approve</button> <button class="btn btn-danger btn-sm" onclick="window.handleReq('${ch.key}','${r.target_uid}',${r.new_tier},false)">Reject</button></td></tr>`;
+                        }
+                    });
+                }
+                if (!c) tb.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No pending requests.</td></tr>';
+            });
+        }
+
+        function getDownline(p) {
+            let ids = [];
+            Object.entries(allUsers).forEach(([uid, u]) => { if (u.parent_id === p) { ids.push(uid); ids = ids.concat(getDownline(uid)); } });
+            return ids;
+        }
+        function getDates() {
+            const f = document.getElementById('fromDate').value, t = document.getElementById('toDate').value;
+            return Object.keys(dailyData).sort().filter(d => (!f || d >= f) && (!t || d <= t));
+        }
+
+        window.recalculateAll = () => {
+            const dates = getDates();
+            let gDep = 0, gWith = 0, gProf = 0, gSal = 0;
+            dates.forEach(dt => Object.values(dailyData[dt] || {}).forEach(r => {
+                gDep += Number(r.d_depo||0); gWith += Number(r.d_with||0); gProf += Number(r.d_prof||0); gSal += Number(r.final_salary||0);
+            }));
+            const net = gProf - gSal, fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+            document.getElementById('c_depo').innerText = fmt(gDep); document.getElementById('c_with').innerText = fmt(gWith);
+            document.getElementById('c_prof').innerText = fmt(gProf); document.getElementById('c_sal').innerText = fmt(gSal);
+            document.getElementById('c_net').innerText = (net >= 0 ? '+' : '') + fmt(net);
+            document.getElementById('c_sub').innerText = `Gross Profit ${fmt(gProf)} - Funding ${fmt(gSal)} (${dates.length} Days)`;
+            document.getElementById('pnlCard').className = net >= 0 ? 'pnl-card profit' : 'pnl-card loss';
+            const b = document.getElementById('c_badge'); b.className = net >= 0 ? 'badge b-green' : 'badge b-red'; b.innerText = net >= 0 ? 'IN PROFIT' : 'IN LOSS';
+
+            const grid = document.getElementById('teamsGrid'); grid.innerHTML = '';
+            const heads = Object.entries(allUsers).filter(([id, u]) => u.role === 'head_agent' && (u.parent_id === 'MASTER' || !u.parent_id));
+            if (!heads.length) { grid.innerHTML = '<div class="card mono" style="font-size:12px; color:var(--muted);">No Direct Head Teams yet.</div>'; return; }
+            heads.forEach(([hid, u]) => {
+                const mem = [hid, ...getDownline(hid)];
+                let td = 0, tw = 0, tp = 0, ts = 0;
+                dates.forEach(dt => mem.forEach(uid => { const r = dailyData[dt]?.[uid]; if (r) { td += Number(r.d_depo||0); tw += Number(r.d_with||0); tp += Number(r.d_prof||0); ts += Number(r.final_salary||0); } }));
+                const tn = tp - ts;
+                grid.innerHTML += `<div class="team-card" onclick="window.openTeamDrill('${hid}')">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div><b>${u.add_name||hid}</b><div class="mono" style="font-size:10px; color:var(--muted);">${hid} · ${mem.length} Members</div></div>
+                        <span class="badge ${tn>=0?'b-green':'b-red'}">${tn>=0?'PROFIT':'LOSS'}</span>
+                    </div>
+                    <div class="team-metrics">
+                        <div class="tm-box"><span>Deposit</span><strong>${fmt(td)}</strong></div>
+                        <div class="tm-box"><span>Withdraw</span><strong>${fmt(tw)}</strong></div>
+                        <div class="tm-box"><span>Funding</span><strong style="color:var(--amber);">${fmt(ts)}</strong></div>
+                        <div class="tm-box"><span>Net P&L</span><strong style="color:${tn>=0?'#34d399':'#f87171'};">${fmt(tn)}</strong></div>
+                    </div>
+                </div>`;
+            });
+        };
+
+        window.openTeamDrill = (hid) => {
+            const dates = getDates(), mem = [hid, ...getDownline(hid)];
+            document.getElementById('tm_title').innerText = `${allUsers[hid]?.add_name || hid} (${mem.length} Members)`;
+            let td = 0, tw = 0, tp = 0, ts = 0;
+            const tb = document.getElementById('tm_members'); tb.innerHTML = '';
+            mem.forEach(uid => {
+                let d = 0, w = 0, p = 0, s = 0;
+                dates.forEach(dt => { const r = dailyData[dt]?.[uid]; if (r) { d += Number(r.d_depo||0); w += Number(r.d_with||0); p += Number(r.d_prof||0); s += Number(r.final_salary||0); } });
+                td += d; tw += w; tp += p; ts += s;
+                tb.innerHTML += `<tr><td class="mono"><b>${uid}</b></td><td>${allUsers[uid]?.add_name||'-'}</td><td class="mono">₹${Math.round(d)}</td><td class="mono">₹${Math.round(w)}</td><td class="mono">₹${Math.round(p)}</td><td class="mono" style="color:var(--amber);">₹${Math.round(s)}</td><td class="mono" style="font-weight:700; color:${(p-s)>=0?'#34d399':'#f87171'};">₹${Math.round(p-s)}</td></tr>`;
+            });
+            const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+            document.getElementById('tm_summary').innerHTML = `<div class="kpi-box"><span class="kpi-label">Deposit</span><span class="kpi-val">${fmt(td)}</span></div><div class="kpi-box"><span class="kpi-label">Withdraw</span><span class="kpi-val">${fmt(tw)}</span></div><div class="kpi-box"><span class="kpi-label">Funding</span><span class="kpi-val" style="color:var(--amber);">${fmt(ts)}</span></div><div class="kpi-box"><span class="kpi-label">Net P&L</span><span class="kpi-val" style="color:${(tp-ts)>=0?'#34d399':'#f87171'};">${fmt(tp-ts)}</span></div>`;
+            document.getElementById('teamModal').classList.remove('hidden');
+        };
+
+        window.searchUidHistory = () => {
+            const uid = document.getElementById('uidSearchBox').value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+            if (!uid) return showToast("Enter UID", true);
+            let d = 0, w = 0, p = 0, s = 0, cnt = 0;
+            const tb = document.getElementById('uidHistoryBody'); tb.innerHTML = '';
+            Object.keys(dailyData).sort().forEach(dt => {
+                const r = dailyData[dt]?.[uid];
+                if (r) {
+                    cnt++; const dep = Number(r.d_depo||0), wit = Number(r.d_with||0), prof = Number(r.d_prof||0), sal = Number(r.final_salary||0);
+                    d += dep; w += wit; p += prof; s += sal;
+                    tb.innerHTML += `<tr><td class="mono">${dt}</td><td><span class="badge b-amber">${r.status||'-'}</span></td><td class="mono">₹${dep}</td><td class="mono">₹${wit}</td><td class="mono">₹${prof}</td><td class="mono" style="color:var(--amber);">₹${sal}</td><td class="mono" style="font-weight:700; color:${(prof-sal)>=0?'#34d399':'#f87171'};">₹${prof-sal}</td><td class="mono">${r.lot_per??0}%</td></tr>`;
+                }
+            });
+            if (!cnt) return showToast("UID not found in Excel history", true);
+            const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+            document.getElementById('resUidTitle').innerText = `${uid} (${cnt} Days)`;
+            document.getElementById('uidSummaryCards').innerHTML = `<div class="kpi-box"><span class="kpi-label">Deposit</span><span class="kpi-val">${fmt(d)}</span></div><div class="kpi-box"><span class="kpi-label">Withdraw</span><span class="kpi-val">${fmt(w)}</span></div><div class="kpi-box"><span class="kpi-label">Funding</span><span class="kpi-val" style="color:var(--amber);">${fmt(s)}</span></div><div class="kpi-box"><span class="kpi-label">Net P&L</span><span class="kpi-val" style="color:${(p-s)>=0?'#34d399':'#f87171'};">${fmt(p-s)}</span></div>`;
+            document.getElementById('uidResultArea').classList.remove('hidden');
+        };
+
+        window.toggleMaint = async () => { await set(ref(db, 'system_config/maintenance'), !isMaint); showToast(!isMaint ? "System Locked!" : "System Live!"); };
+        window.openEdit = (uid) => {
+            editingUid = uid; const u = allUsers[uid] || {};
+            document.getElementById('m_uid').innerText = uid;
+            document.getElementById('m_name').value = u.add_name && u.add_name !== '-' ? u.add_name : '';
+            document.getElementById('m_tg').value = u.tg_username && u.tg_username !== '-' ? u.tg_username : '';
+            document.getElementById('m_channel').value = u.channel_link || '';
+            document.getElementById('editModal').classList.remove('hidden');
+        };
+        window.toggleStop = async (id, status) => { await update(ref(db, 'users/' + id), { status }); showToast(`${id}: ${status.toUpperCase()}`); };
+        window.delUser = async (id) => { if (confirm(`Delete ${id}?`)) { await remove(ref(db, 'users/' + id)); showToast("Deleted!"); } };
+        window.handleReq = async (reqId, targetUid, newTier, ok) => {
+            if (ok) await update(ref(db, 'users/' + targetUid), { role: 'head_agent', tier: newTier });
+            await update(ref(db, 'head_requests/' + reqId), { status: ok ? 'approved' : 'rejected' });
+            showToast(ok ? `Approved ${targetUid}!` : "Rejected", !ok);
+        };
+
+        window.handleExcelUpload = async (event) => {
+            const file = event.target.files[0]; if (!file) return;
+            const dt = document.getElementById('uploadDate').value;
+            if (!dt) return showToast("Select Date!", true);
+            showToast(`Uploading ${dt}...`);
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const rawData = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
+                    let hIdx = -1, cleanH = [];
+                    for (let i = 0; i < Math.min(rawData.length, 15); i++) {
+                        const rc = rawData[i].map(v => String(v).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase());
+                        if (rc.some(h => h.includes('MEMBER ID') || h === 'UID' || h === 'ID')) { hIdx = i; cleanH = rc; break; }
+                    }
+                    if (hIdx === -1) return showToast("MEMBER ID column not found!", true);
+
+                    const colIdx = (ex, kw = []) => {
+                        for (const x of ex) { const i = cleanH.indexOf(x); if (i !== -1) return i; }
+                        for (const k of kw) { const i = cleanH.findIndex(h => h.includes(k)); if (i !== -1) return i; }
+                        return -1;
+                    };
+                    const m = {
+                        uid: colIdx(['MEMBER ID', 'UID'], ['MEMBER ID', 'UID']), reg: colIdx(['REGISTER'], ['REGISTER']),
+                        d1: colIdx(['1ST DEPOSIT', '1ST DEPO'], ['1ST']), d2: colIdx(['2ND DEPOSIT', '2ND DEPO'], ['2ND']), d3: colIdx(['3RD DEPOSIT', '3RD DEPO'], ['3RD']),
+                        y_act: colIdx(['Y ACTIVE MEMBER', 'Y-ACTIVE'], ['Y ACTIVE']), act: colIdx(['ACTIVE MEMBER'], ['ACTIVE MEMBER']),
+                        tto: colIdx(['TOTAL T.O', 'TOTAL TO'], ['TOTAL T.O']), avg: colIdx(['AVERAGE RECHARGE: 800% MIN.'], ['800%', 'AVERAGE RECHARGE']),
+                        y_dep: colIdx(['Y DAILY DEPOSIT'], ['Y DAILY']), d_dep: colIdx(['DAILY DEPOSIT'], ['DAILY DEPOSIT']),
+                        d_with: colIdx(['DAILY WITHDRAWAL'], ['DAILY WITHDRAW']), d_prof: colIdx(['DAILY PROFIT', 'DAILY PROFITS'], ['DAILY PROFIT']),
+                        o_dep: colIdx(['OVERALL DEPOSIT'], ['OVERALL DEPOSIT']), o_with: colIdx(['OVERALL WITHDRAW'], ['OVERALL WITHDRAW']),
+                        t_bal: colIdx(['TEAM BALANCE'], ['TEAM BALANCE']), o_prof: colIdx(['OVERALL PROFITS'], ['OVERALL PROFIT']),
+                        status: colIdx(['DATA STATUS'], ['DATA STATUS']), lot: colIdx(['LOTTERY T.O: 3% MIN.'], ['LOTTERY']),
+                        d_sal: colIdx(['DAILY SALARY'], ['DAILY SALARY']), f_sal: colIdx(['FINAL SALARY'], ['FINAL SALARY']), rely: colIdx(['RELY'], ['RELY'])
+                    };
+                    const getN = (r, i) => i === -1 ? 0 : (parseFloat(String(r[i] ?? '').replace(/,/g, '')) || 0);
+                    const getS = (r, i, d = '-') => i === -1 ? d : (String(r[i] ?? '').trim() || d);
+
+                    const batch = {}; let synced = 0;
+                    for (let i = hIdx + 1; i < rawData.length; i++) {
+                        const r = rawData[i]; if (!r[m.uid]) continue;
+                        const uid = String(r[m.uid]).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                        if (!uid) continue;
+                        batch[uid] = {
+                            y_reg: getN(r, m.reg), depo_1: getN(r, m.d1), depo_2: getN(r, m.d2), depo_3: getN(r, m.d3),
+                            y_active: getS(r, m.y_act, '0'), active_m: getN(r, m.act), t_to: getN(r, m.tto), avg: getN(r, m.avg),
+                            y_daily: getN(r, m.y_dep), d_depo: getN(r, m.d_dep), d_with: getN(r, m.d_with), d_prof: getN(r, m.d_prof),
+                            o_depo: getN(r, m.o_dep), o_with: getN(r, m.o_with), team_balance: getN(r, m.t_bal), o_prof: getN(r, m.o_prof),
+                            status: getS(r, m.status, 'NORMAL'), lot_per: getN(r, m.lot), daily_salary: getN(r, m.d_sal),
+                            final_salary: getN(r, m.f_sal), rely: getS(r, m.rely, 'None')
+                        };
+                        synced++;
+                    }
+                    await set(ref(db, 'daily_data/' + dt), batch);
+                    await set(ref(db, 'agent_data'), batch);
+                    const box = document.getElementById('syncSummaryBox');
+                    box.classList.remove('hidden'); box.innerHTML = `✅ Saved ${synced} UIDs for ${dt}`;
+                    showToast(`Uploaded ${synced} UIDs!`); event.target.value = '';
+                } catch (err) { showToast("Error: " + err.message, true); }
+            };
+            reader.readAsArrayBuffer(file);
+        };
+    </script>
+</body>
+</html>
